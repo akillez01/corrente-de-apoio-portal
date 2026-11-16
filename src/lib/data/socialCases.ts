@@ -1,6 +1,6 @@
 import "server-only";
 import { getAdminDb } from "@/lib/firebase/admin";
-import type { SocialCase } from "@/lib/types/domain";
+import type { SocialCase, SocialCaseDocument } from "@/lib/types/domain";
 
 export const SOCIAL_CASES_COLLECTION = "atendimentos_sociais";
 
@@ -32,4 +32,14 @@ export async function getSocialCaseSummaries(): Promise<Map<string, SocialCaseSu
       },
     ]),
   );
+}
+
+export function caseDocumentsCollection(requestId: string) {
+  return getAdminDb().collection(SOCIAL_CASES_COLLECTION).doc(requestId).collection("documentos");
+}
+
+// Documentos do atendimento, mais recentes primeiro.
+export async function getCaseDocuments(requestId: string): Promise<SocialCaseDocument[]> {
+  const snapshot = await caseDocumentsCollection(requestId).orderBy("enviadoEm", "desc").get();
+  return snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }) as SocialCaseDocument);
 }

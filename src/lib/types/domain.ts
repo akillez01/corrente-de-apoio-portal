@@ -198,6 +198,17 @@ export interface SocialCase {
   atualizadoEm: string;
 }
 
+// Arquivo anexado pela equipe ao prontuário (subcoleção atendimentos_sociais/{id}/documentos).
+// Sigiloso: só assistente_social e admin; a pessoa atendida não vê.
+export interface SocialCaseDocument extends Attachment {
+  id: string;
+  tipo: "relatorio" | "documento" | "foto" | "video";
+  descricao: string;
+  enviadoPor: string;
+  enviadoPorUid: string;
+  enviadoEm: string;
+}
+
 export type ModerationStatus = "pendente" | "aprovado" | "reprovado";
 
 // Projeto enviado em "Projetar". Só aparece no portal depois de aprovado.

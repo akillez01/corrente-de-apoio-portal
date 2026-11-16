@@ -2,12 +2,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireRole } from "@/lib/auth/session";
 import { getRequestById } from "@/lib/data/requests";
-import { getSocialCase } from "@/lib/data/socialCases";
+import { getCaseDocuments, getSocialCase } from "@/lib/data/socialCases";
 import { RESULTADO_LABEL, type ResultadoEncerramento } from "@/lib/domain/encerramento";
 import { ProntuarioForm } from "@/components/servicoSocial/ProntuarioForm";
 import { CampanhaPanel } from "@/components/servicoSocial/CampanhaPanel";
 import { PrioridadePanel } from "@/components/servicoSocial/PrioridadePanel";
 import { ConversaPanel } from "@/components/pedidos/ConversaPanel";
+import { DocumentosPanel } from "@/components/servicoSocial/DocumentosPanel";
 import { getCampaignByRequestId } from "@/lib/data/campaigns";
 
 export const revalidate = 0;
@@ -53,11 +54,12 @@ function Module({ title, rows }: { title: string; rows: Array<[string, string | 
 
 export default async function ServicoSocialCasoPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  await requireRole("assistente_social", "admin");
-  const [request, socialCase, campaign] = await Promise.all([
+  const viewer = await requireRole("assistente_social", "admin");
+  const [request, socialCase, campaign, documentos] = await Promise.all([
     getRequestById(id),
     getSocialCase(id),
     getCampaignByRequestId(id),
+    getCaseDocuments(id),
   ]);
   if (!request) notFound();
   const ident = request.identificacao;
@@ -180,6 +182,15 @@ export default async function ServicoSocialCasoPage({ params }: { params: Promis
 
       <div className="mb-5">
         <ConversaPanel requestId={request.id} mensagens={request.mensagens} viewer="equipe" />
+      </div>
+
+      <div className="mb-5">
+        <DocumentosPanel
+          requestId={request.id}
+          documentos={documentos}
+          viewerUid={viewer.uid}
+          viewerIsAdmin={viewer.role === "admin"}
+        />
       </div>
 
       <ProntuarioForm

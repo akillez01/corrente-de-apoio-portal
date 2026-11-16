@@ -239,3 +239,17 @@ Integrar · Mulheres · Juventude · Notícias · Transparência). Telas e cole�
 - Guia geral para testadores: https://claude.ai/artifact/5wkGoeirfALEs1tbY41qpp
 - Teste rápido de cadastro com anexo: https://claude.ai/artifact/4apkD5ZqziawSGfnV4LNhY
 - Senhas das contas de teste são entregues por mensagem privada e não constam nos documentos.
+
+### Documentos do atendimento (Serviço Social) — 2026-11-16
+
+- Na ficha do caso (`/servico-social/[id]`), a equipe anexa relatórios, documentos, fotos e
+  vídeos (PDF, Word, Excel, ODT, TXT, JPG/PNG/WebP/GIF/HEIC, MP4/MOV/WEBM/3GP). Limites:
+  25 MB para documentos e fotos, 500 MB para vídeos e 200 arquivos por caso.
+- São sigilosos: só `assistente_social` e `admin` veem. Ficam na subcoleção
+  `atendimentos_sociais/{id}/documentos`, e o objeto vai para `atendimentos/{id}/{uuid}.{ext}` no R2.
+- O navegador envia direto ao R2 por URL assinada (PUT, 15 min) e abre o arquivo por URL
+  assinada (GET, 5 min). Assim o limite de 4,5 MB da Vercel não se aplica.
+- **Requisito:** o bucket `apoio-social` precisa de CORS permitindo `PUT` e o cabeçalho
+  `Content-Type` vindos de `https://www.daimesolidariedade.org`
+  (`wrangler r2 bucket cors set apoio-social --file r2-cors.json`).
+- Sem R2 (desenvolvimento), o envio passa pela própria rota com limite de 4 MB.
