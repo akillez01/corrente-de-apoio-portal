@@ -2,6 +2,7 @@ import type { Locale } from "@/lib/i18n/config";
 import Image from "next/image";
 import Link from "next/link";
 import { HomeMotion } from "@/components/home/HomeMotion";
+import { LightField } from "@/components/home/LightField";
 import { StarSeal } from "@/components/home/StarSeal";
 import { getPublicPageCopy } from "@/lib/data/content";
 import { getPageCopyDefaults } from "@/lib/types/siteContent";
@@ -32,7 +33,9 @@ export default async function PortalPublicoPage({
   const titleWords = t.title.split(" ");
 
   return (
-    <main className="bg-[#F2F5F0] text-[#193B2F]">
+    <main className="relative bg-[#F2F5F0] text-[#193B2F]">
+      <LightField />
+      <div className="relative z-10">
       <HomeMotion>
         {/* Hero: retrato da Madrinha Rita e o selo da estrela */}
         <section
@@ -209,6 +212,7 @@ export default async function PortalPublicoPage({
           </div>
         </section>
       </HomeMotion>
+      </div>
     </main>
   );
 }

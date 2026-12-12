@@ -205,7 +205,7 @@ export function AssistenteVirtualWidget() {
         className="ml-auto flex rounded-full bg-[#985C12] px-5 py-3 text-sm font-semibold text-white shadow-[0_10px_24px_rgba(152,92,18,.35)] transition hover:bg-[#7C4B0E] max-sm:h-12 max-sm:w-12 max-sm:justify-center max-sm:px-0 max-sm:py-0"
       >
         <span className="sm:hidden" aria-hidden="true">{open ? "×" : "?"}</span>
-        <span className="hidden sm:inline">{open ? "Fechar assistente" : "Precisa de ajuda?"}</span>
+        <span className="hidden sm:inline">{open ? "Fechar assistente" : "Tire suas dúvidas"}</span>
       </button>
     </div>
   );

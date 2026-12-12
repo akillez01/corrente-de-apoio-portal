@@ -86,7 +86,7 @@ export const DEFAULT_PUBLIC_CONTENT: Record<Locale, Record<PublicPageId, PublicP
       navNews: "Notícias",
       navTransparency: "Transparência",
       instagramLabel: "Instagram",
-      assistantHelp: "Precisa de ajuda?",
+      assistantHelp: "Tire suas dúvidas",
     },
     home: withImage({
       eyebrow: "Daime Solidariedade",
@@ -357,7 +357,7 @@ export const DEFAULT_PUBLIC_CONTENT: Record<Locale, Record<PublicPageId, PublicP
       navNews: "News",
       navTransparency: "Transparency",
       instagramLabel: "Instagram",
-      assistantHelp: "Need help?",
+      assistantHelp: "Ask a question",
     },
     home: withImage({
       eyebrow: "Daime Solidariedade",
