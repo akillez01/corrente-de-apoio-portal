@@ -217,14 +217,41 @@ Atualizado em 2026-10-22.
 - Smoke tests em produção:
   - `/pt`, `/en`, `/login`, `/pt/integrar`, `/pt/doar`, `/doutrina/estrela.jpg` → `200`.
   - `/admin`, `/admin/usuarios`, `/curadoria` sem sessão → `307` para `/login`.
-  - Navegador headless em `/pt`: animações do hero ativas, abas dos símbolos por clique e
+  - Navegador headless em `/pt`: animações do hero ativas, abas dos símbolos (já retiradas) por clique e
     teclado, `prefers-reduced-motion` com conteúdo visível, nenhum erro no console.
 - Mudança de comportamento: o login de `admin` agora leva a `/admin` (Visão geral), não mais a
   `/admin/usuarios`.
-- Fotos dos símbolos: Wikimedia Commons (CC BY-SA 3.0/4.0), créditos no fim da home e em
-  `src/lib/content/doutrina.ts`.
-- Pendente: conferir a Visão geral com conta real e dados reais; revisão dos textos dos
-  símbolos pela equipe (Cruzeiro, Jagube e Rainha não têm significado oficial publicado).
+- A seção "Os símbolos da doutrina" e suas fotos foram retiradas no mesmo dia (ver abaixo).
+- Pendente: conferir a Visão geral com conta real e dados reais.
+
+## Seção dos símbolos retirada — 2026-12-12
+
+- Commit `8ec6d5a`, a pedido do cliente ("não é assim"): saíram a seção "Os símbolos da
+  doutrina", a linha de créditos das fotos, `src/components/home/DoctrineSymbols.tsx`,
+  `src/lib/content/doutrina.ts` e as fotos de `public/doutrina/` (nenhuma foto de terceiros
+  continua no site).
+- Deploy Production `corrente-de-apoio-portal-kjhx7o82u` — **Ready**. Em produção: `/pt` e
+  `/en` → `200`; a página não contém mais o texto da seção nem os créditos;
+  `/doutrina/estrela.jpg` → `404`.
+- Continua no site o selo desenhado em SVG (estrela de seis pontas com lua e águia) no hero e no
+  fechamento (`src/components/home/StarSeal.tsx`).
+
+## Fundo "luz fluente" e botão do assistente — 2026-12-12
+
+- Commit `bba17f6`:
+  - `src/components/home/LightField.tsx`: pontos de luz dourada que sobem atrás do conteúdo da
+    página inicial, cintilam e reagem à rolagem e ao ponteiro. Canvas preso ao topo (sticky)
+    dentro do `<main>`, recortado com `overflow: clip`, então não cobre o rodapé. Pausa com a aba
+    oculta; com `prefers-reduced-motion` os pontos ficam parados.
+  - Botões que abrem o assistente virtual (flutuante e rodapé): "Precisa de ajuda?" passou a
+    "Tire suas dúvidas" (EN: "Ask a question"), para não confundir com o cadastro
+    "Preciso de ajuda". O texto do rodapé vem de `assistantHelp` em
+    `src/lib/types/siteContent.ts`; se tiver sido salvo pelo painel "Conteúdo do site", o valor
+    salvo prevalece.
+- Deploy Production `corrente-de-apoio-portal-ezk841vmn` — **Ready**.
+- Em produção: `/pt`, `/en`, `/login` → `200`; nenhuma ocorrência de "Precisa de ajuda?" na home;
+  navegador headless a 60 quadros por segundo em 1440 e 390px, sem erros no console; com
+  movimento reduzido o fundo é desenhado uma vez e não se move.
 
 ## Deploy futuro
 
