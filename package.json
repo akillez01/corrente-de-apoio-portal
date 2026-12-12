@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint src --ext .ts,.tsx",
+    "test:firestore-rules": "firebase emulators:exec --config firebase.test.json --only firestore --project demo-rules 'node --test tests/firestore-rules.test.cjs'",
     "sync:users": "node scripts/sync-auth-users.js",
     "prepare:production": "node scripts/prepare-production.js"
   },
@@ -18,6 +19,7 @@
     "@aws-sdk/s3-request-presigner": "^3.967.0",
     "firebase": "^12.17.0",
     "firebase-admin": "^13.10.0",
+    "leaflet": "^1.9.4",
     "lenis": "^1.3.26",
     "next": "^15.5.23",
     "react": "^18",
@@ -26,6 +28,7 @@
     "sharp": "^0.34.5"
   },
   "devDependencies": {
+    "@types/leaflet": "^1.9.12",
     "@types/node": "^20",
     "@types/react": "^18",
     "@types/react-dom": "^18",

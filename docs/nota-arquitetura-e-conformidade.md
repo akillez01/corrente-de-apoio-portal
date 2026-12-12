@@ -6,7 +6,7 @@ com referência ao código-fonte. Documento de apoio para uma eventual auditoria
 `especificacao-tecnica.md` (o "o quê"/"como"), complementa com o "por quê" e o "onde está".
 
 **Origem:** consolidação de uma revisão de arquitetura sobre a proposta original do portal.
-**Última atualização:** 2026-07-31.
+**Última atualização:** 2026-12-10.
 
 ---
 
@@ -31,10 +31,12 @@ risco inteira.
   (`if (!process.env.FIRESTORE_EMULATOR_HOST) return 403`) — nunca escreve em projeto real.
 
 **Status: parcial.** O modelo de custódia (nunca-custódia) está corretamente refletido nas
-regras de segurança e no desenho de dados. **O webhook real do Mercado Pago/PayPal ainda não
-foi implementado** — hoje só existe o simulador de desenvolvimento acima. Sem isso, nenhuma
-doação real incrementa `arrecadado` em produção. É o item de maior prioridade antes de aceitar
-doações de verdade.
+regras de segurança e no desenho de dados. O fluxo Pix via Mercado Pago foi implementado em
+modo **sandbox** (`src/app/api/payments/mercadopago/route.ts` e `webhook/route.ts`): exige
+token `TEST-`, `next dev` e Firestore Emulator; valida a assinatura HMAC do webhook, consulta o
+pagamento no provedor e aplica as mudanças de arrecadação em transação idempotente. Dados do
+pagador não são persistidos. O uso de credenciais de produção continua bloqueado; portanto,
+**doações reais não estão habilitadas**. PayPal segue como simulação de desenvolvimento.
 
 ---
 
@@ -152,10 +154,10 @@ detalhava a política de autocadastro; a implementação optou pelo desenho mais
 
 | Decisão | Razão | Status |
 |---|---|---|
-| Next.js App Router, SSR real (não export estático) | Server Components leem cookie de sessão, rotas de API fazem upload autenticado — precisa de servidor Node vivo, não só arquivos estáticos | Implementado; rodando via custom `server.js` sob Phusion Passenger no Plesk (não Cloud Run/Vercel como cogitado inicialmente — decisão de infra tomada por já haver servidor Plesk disponível) |
+| Next.js App Router, SSR real (não export estático) | Server Components leem cookie de sessão, rotas de API fazem upload autenticado — precisa de servidor Node vivo, não só arquivos estáticos | Implementado; produção confirmada em Vercel |
 | Firebase Auth (custom claims) + Firestore | Aproveita domínio já existente da equipe em Firebase/GCP; custo próximo de zero em baixa escala | Implementado, projeto `corrente-de-apoio` em produção |
 | Anexos sensíveis em disco do servidor, não Firebase Storage | Manter dado de saúde sob infraestrutura da própria instituição; evitar depender do plano pago (Blaze) só por causa do Storage | Implementado (`src/lib/storage/localStorage.ts`) |
-| Firebase App Check | Reduzir abuso de API por clientes não confiáveis | **Não implementado ainda** — mencionado na especificação (`§1`), não encontrado no código atual |
+| Firebase App Check | Reduzir abuso de API por clientes não confiáveis | Integração reCAPTCHA v3 no cliente e validação Admin nas rotas de cadastro/sessão; ativação ainda depende de chave e variáveis no Vercel e enforcement no Firebase Console |
 | Cloud Functions para webhook de pagamento | Isolamento e escalabilidade da automação | **Substituído por rota de API Next.js** (`src/app/api/dev/simular-doacao`, ainda só dev) — decisão pragmática dado que a aplicação já roda como servidor Node persistente; não há Cloud Function real hoje |
 
 ---
@@ -171,10 +173,10 @@ detalhava a política de autocadastro; a implementação optou pelo desenho mais
 | Cliente nunca escreve `arrecadado`/`donations`/`transfers`/`audit_log` | `firestore.rules` | ✅ |
 | Progresso reflete webhook em <1min | Webhook real do PSP não existe ainda; só simulador em dev | ❌ pendente |
 | `audit_log` com hash encadeado | `src/lib/audit.ts` grava sem hash do registro anterior | ❌ pendente |
-| App Check ativo em produção | Não encontrado no código | ❌ pendente |
+| App Check ativo em produção | `src/lib/security/appCheck.ts`; `src/lib/firebase/client.ts`; rotas `/api/pontos`, `/api/voluntarios`, `/api/pedidos`, `/api/auth/session` | ⚠️ código pronto, ativação externa pendente |
 | Retenção/expurgo de dados sensíveis com prazo | Não implementado | ❌ pendente |
 | en/es | `locales = ["pt"]` | ⏳ Fase 2, como planejado |
-| Firestore Rules testadas com emulador | Não encontrado suite de testes de regra no repositório | ❌ pendente |
+| Firestore Rules testadas com emulador | `tests/firestore-rules.test.cjs`; `npm run test:firestore-rules` | ⚠️ testes básicos de acesso anônimo; cobertura de papéis ainda pendente |
 | Autocadastro nunca concede papel privilegiado | `src/app/api/auth/session/route.ts` | ✅ (mais restritivo que a spec original) |
 
 ---
@@ -183,11 +185,77 @@ detalhava a política de autocadastro; a implementação optou pelo desenho mais
 
 1. **Webhook real de pagamento (Mercado Pago Pix)** — hoje só existe o simulador de dev.
    Sem isso o sistema não recebe doação real.
-2. **App Check** — especificado, não implementado.
-3. **Testes automatizados das Firestore Rules** — especificado como critério de aceite
-   (`§8`), não encontrado no repositório.
+2. **Ativar App Check em produção** — configurar chave reCAPTCHA v3 e as variáveis de ambiente,
+   depois exigir App Check para Authentication no Firebase Console.
+3. **Ampliar testes automatizados das Firestore Rules** — cobrir acessos por papel além dos
+   cenários anônimos já automatizados.
 4. **Hash-chaining do `audit_log`** — desenhado na especificação (`§4`), implementação atual
    não encadeia.
 5. **Política de retenção/expurgo de dado sensível** — mencionada, sem rotina implementada.
 6. Nenhum backup automatizado configurado no servidor de produção (registrado também no
    inventário de infraestrutura, fora deste repositório).
+
+## 9. Hardening de segurança — 2026-12-10
+
+Esta seção registra correções feitas após a revisão de segurança, com o risco original,
+a mudança aplicada e o que foi verificado. Não representa certificação nem pentest completo.
+
+### E-mail privado na moderação de voluntários
+
+- **Risco:** a listagem de moderação incluía o e-mail privado do voluntário no objeto enviado
+  à interface. Mesmo para uma equipe autenticada, esse campo não era necessário para revisar
+  o perfil e ampliava o acesso a dado pessoal.
+- **Correção:** `VolunteerDirectoryEntry` e `getVolunteerDirectoryEntries` em
+  `src/lib/data/volunteers.ts` deixam de incluir/carregar `email`; a tela
+  `src/app/(app)/admin/moderacao/page.tsx` também não o renderiza. A revisão continua usando
+  os dados públicos do perfil e os metadados de moderação.
+- **Princípio de aprendizado:** não basta esconder um dado na interface; a projeção da consulta
+  também deve omiti-lo, reduzindo sua circulação e exposição acidental.
+
+### Cabeçalhos HTTP
+
+- **Risco:** respostas sem cabeçalhos defensivos permitem comportamentos desnecessários do
+  navegador, como interpretar conteúdo com tipo incorreto ou embutir a página em frames.
+- **Correção:** `next.config.mjs` aplica `X-Content-Type-Options: nosniff`,
+  `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin` e uma
+  `Permissions-Policy` que desativa câmera e microfone e restringe geolocalização à própria
+  origem.
+- **Verificação:** resposta local de `GET /pt` retornou `200` com os quatro cabeçalhos esperados.
+- **Limite:** a implantação de produção ainda não recebeu esta alteração; os cabeçalhos nela
+  precisam ser confirmados após um deploy autorizado.
+
+### Verificação e trabalho pendente
+
+- `npm run lint`, `tsc --noEmit` e `git diff --check` passaram após as alterações.
+- `npm run test:firestore-rules` passou: três verificações no emulador cobrem leitura anônima
+  privada, campanhas publicadas vs. pendentes e bloqueio de criação direta de pedidos.
+- Com `FIREBASE_APPCHECK_ENFORCE=true`, as quatro rotas protegidas rejeitaram requisições sem
+  token com `401`; o teste foi local e sem token válido.
+- No Firestore Emulator isolado (`demo-corrente`), leituras anônimas de `requests` e `donations`
+  retornaram `403 PERMISSION_DENIED`, conforme as regras. Não há suíte automatizada para validar
+  os diferentes papéis, e essa checagem não testa todo o conjunto de regras.
+- Não foi executado teste ativo contra produção nem um pentest completo. As verificações acima
+  são regressões locais não destrutivas, não uma certificação de segurança.
+- O ambiente de produção foi confirmado como Vercel. Foram aprovados limites por IP:
+  `POST /api/pontos` — 5/10 min; `POST /api/voluntarios` — 5/10 min;
+  `POST /api/pedidos` — 3/15 min, com bloqueio temporário. Os registros apex e `www` estão em
+  DNS-only. **Nenhuma alteração de DNS/WAF foi feita.** A documentação da Cloudflare indica que
+  o plano Free tem uma regra, janela de 10 s e não oferece método HTTP no filtro; os limites
+  aprovados não se encaixam. Além disso, a Vercel não recomenda proxy reverso externo por perda
+  de visibilidade do firewall e sinais de IP. A alternativa recomendada é Vercel Firewall:
+  disponível em todos os planos, mas com janela máxima de 10 min e quantidade de regras por
+  plano (Hobby: 1; Pro: 40). É preciso confirmar o plano Vercel e ajustar `/api/pedidos` para
+  até 10 min ou escolher rate limiting distribuído na aplicação.
+- Referências: [Vercel WAF Rate Limiting](https://vercel.com/docs/vercel-firewall/vercel-waf/rate-limiting),
+  [Vercel Reverse Proxies](https://vercel.com/docs/security/reverse-proxy) e
+  [Cloudflare Rate Limiting Rules](https://developers.cloudflare.com/waf/rate-limiting-rules/).
+- O código App Check exige `FIREBASE_APPCHECK_ENFORCE=true` no servidor,
+  `NEXT_PUBLIC_FIREBASE_APPCHECK_ENFORCE=true` e
+  `NEXT_PUBLIC_FIREBASE_APPCHECK_SITE_KEY` no build do cliente. O usuário confirmou que o app
+  web e a chave reCAPTCHA v3 já estão prontos no Firebase/Vercel. Ainda falta configurar ambos
+  os flags e ativar enforcement no Firebase Console; faça isso após validar o fluxo com token
+  válido e autorizar o deploy correspondente.
+- A retenção e o expurgo automático de pedidos, anexos e dados de contato seguem pendentes.
+  Os prazos precisam ser aprovados pelo responsável de privacidade antes de automatizar exclusões.
+- A suíte automatizada de Firestore Rules também continua pendente; a leitura das regras não
+  substitui testes com identidades e papéis no emulador.

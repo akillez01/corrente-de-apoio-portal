@@ -13,6 +13,30 @@
   }
 }
 
+  .site-header-green {
+    background-color: #12372b;
+    background-image: linear-gradient(
+      115deg,
+      #10382d 0%,
+      #174935 32%,
+      #1d5a40 50%,
+      #174935 68%,
+      #10382d 100%
+    );
+    background-size: 220% 220%;
+    animation: site-header-green-shift 20s ease-in-out infinite alternate;
+  }
+
+  @keyframes site-header-green-shift {
+    from {
+      background-position: 0% 50%;
+    }
+
+    to {
+      background-position: 100% 50%;
+    }
+  }
+
 /* Camada de movimento (ver Guia de Movimento.md e src/lib/motion.ts) */
 [data-motion] {
   opacity: 0;
@@ -96,8 +120,14 @@
   .js-nav,
   .js-nav-inner,
   .js-nav-logo,
-  .js-nav-subtitle {
+  .js-nav-subtitle,
+  .site-header-green {
     transition: none !important;
+  }
+
+  .site-header-green {
+    animation: none;
+    background-position: 0% 50%;
   }
 }
 

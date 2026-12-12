@@ -6,12 +6,12 @@ import { FooterAssistantTrigger } from "@/components/assistente/FooterAssistantT
 export function SiteFooter({ locale, copy }: { locale: Locale; copy: PublicPageCopy }) {
   const links = [
     [copy.homeLink, ""],
-    [copy.navAbout, "o-que-e"],
-    [copy.navSupport, "preciso-de-ajuda"],
-    [copy.navDonate, "doar"],
+    [copy.navIntegrate, "integrar"],
+    [copy.navAbout, "integrar#o-que-e"],
     [copy.navVolunteer, "voluntariar"],
     [copy.navProject, "projetar"],
-    [copy.navIntegrate, "integrar"],
+    [copy.navSupport, "preciso-de-ajuda"],
+    [copy.navDonate, "doar"],
     [copy.navWomen, "mulheres"],
     [copy.navYouth, "juventude"],
     [copy.navNews, "noticias"],

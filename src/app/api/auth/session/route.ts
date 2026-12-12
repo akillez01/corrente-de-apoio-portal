@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getAdminAuth, getAdminDb } from "@/lib/firebase/admin";
 import { SESSION_COOKIE } from "@/lib/auth/session";
 import { sendSystemEmailNotification } from "@/lib/notifications/systemEmail";
+import { verifyAppCheckRequest } from "@/lib/security/appCheck";
 
 // Guarda o ID Token do Firebase em um cookie httpOnly. Em produção isso deveria
 // evoluir para um cookie de sessão com refresh; para o MVP local o ID token
@@ -11,6 +12,10 @@ import { sendSystemEmailNotification } from "@/lib/notifications/systemEmail";
 // o papel "requerente" — o único papel auto-atribuível. Curador/financeiro/admin só
 // são concedidos manualmente pela tela /admin/usuarios (ver src/app/api/admin/usuarios/[uid]).
 export async function POST(req: Request) {
+  if (!(await verifyAppCheckRequest(req))) {
+    return NextResponse.json({ error: "Validação de segurança inválida." }, { status: 401 });
+  }
+
   const { idToken } = await req.json();
   if (typeof idToken !== "string" || !idToken) {
     return NextResponse.json({ error: "idToken ausente." }, { status: 400 });

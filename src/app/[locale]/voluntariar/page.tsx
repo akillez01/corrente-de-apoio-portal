@@ -29,11 +29,8 @@ export default async function VoluntariarPage({ params }: { params: Promise<{ lo
         <section className="mt-8 rounded-2xl border border-[#E2E7DE] bg-white p-5 sm:p-6">
           <h2 className="font-serif text-xl font-medium text-[#1D4032]">{t.howItWorksTitle}</h2>
           <ol className="mt-3 grid gap-3 sm:grid-cols-3">
-            {steps.map((step, index) => (
-              <li key={index} className="text-sm leading-6 text-[#5C6F63]">
-                <span className="mb-2 flex h-8 w-8 items-center justify-center rounded-full bg-[#EFF4EF] font-serif text-[#2B644B]">
-                  {index + 1}
-                </span>
+            {steps.map((step) => (
+              <li key={step} className="border-t border-[#DDE5DC] pt-3 text-sm leading-6 text-[#5C6F63]">
                 {step}
               </li>
             ))}

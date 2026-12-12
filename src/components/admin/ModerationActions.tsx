@@ -17,7 +17,7 @@ export function ModerationActions({
   id,
   status,
 }: {
-  tipo: "projeto" | "ponto";
+  tipo: "projeto" | "ponto" | "voluntario";
   id: string;
   status: keyof typeof ACTIONS;
 }) {

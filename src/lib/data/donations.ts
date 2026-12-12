@@ -10,6 +10,7 @@ export async function getRecentDonations(campaignId: string, take = 4): Promise<
 
   return snapshot.docs
     .map((doc) => ({ id: doc.id, ...doc.data() }) as Donation)
+    .filter((donation) => donation.status === undefined || donation.status === "approved")
     .sort((a, b) => b.criadoEm.localeCompare(a.criadoEm))
     .slice(0, take);
 }

@@ -10,7 +10,6 @@ export const revalidate = 3600;
 
 const PAGES = [
   "",
-  "o-que-e",
   "preciso-de-ajuda",
   "doar",
   "voluntariar",

@@ -11,6 +11,7 @@ import {
 } from "@/lib/domain/voluntariado";
 import type { Locale } from "@/lib/i18n/config";
 import { MAX_UPLOAD_BYTES, MAX_UPLOAD_LABEL } from "@/lib/storage/limits";
+import { appCheckRequestHeaders } from "@/lib/firebase/client";
 import { useState } from "react";
 
 const TEXT = {
@@ -39,8 +40,14 @@ const TEXT = {
     modality: "Modalidade",
     select: "Selecione",
     attachDocument: `Currículo ou portfólio (opcional, até ${MAX_UPLOAD_LABEL})`,
+    directory: "3. Perfil público (opcional)",
+    directoryOptIn: "Quero que meu perfil apareça na página Integração, para que pessoas e igrejas da rede possam me encontrar.",
+    directoryHint:
+      "Aparecem só: nome, município/estado/país, áreas de atuação, o que posso oferecer, profissão, habilidades e modalidade. E-mail, telefone, data de nascimento e documentos nunca são publicados. O perfil é revisado pela equipe antes de aparecer e você pode pedir a retirada a qualquer momento.",
+    publicContact: "Contato público (opcional)",
+    publicContactPlaceholder: "O que quiser mostrar: e-mail, @instagram ou WhatsApp",
     consent:
-      "Autorizo a equipe do Daime Solidariedade a usar estes dados para me contatar sobre oportunidades de voluntariado, conforme a LGPD. Meus dados não serão publicados. *",
+      "Autorizo a equipe do Daime Solidariedade a usar estes dados para me contatar sobre oportunidades de voluntariado, conforme a LGPD. Meus dados não serão publicados, exceto o perfil público, se eu marcar essa opção acima. *",
     sending: "Enviando…",
     submit: "Enviar cadastro",
     errorNoOffer: "Marque pelo menos uma opção em “Posso oferecer”.",
@@ -74,8 +81,14 @@ const TEXT = {
     modality: "Format",
     select: "Select",
     attachDocument: `Resume or portfolio (optional, up to ${MAX_UPLOAD_LABEL})`,
+    directory: "3. Public profile (optional)",
+    directoryOptIn: "I want my profile to appear on the Integration page, so people and churches in the network can find me.",
+    directoryHint:
+      "Only these are shown: name, city/state/country, areas, what I can offer, profession, skills and format. Email, phone, date of birth and documents are never published. The team reviews the profile before it appears, and you can ask for removal at any time.",
+    publicContact: "Public contact (optional)",
+    publicContactPlaceholder: "Whatever you want to show: email, @instagram or WhatsApp",
     consent:
-      "I authorize the Daime Solidariedade team to use this data to contact me about volunteer opportunities. My data will not be published. *",
+      "I authorize the Daime Solidariedade team to use this data to contact me about volunteer opportunities. My data will not be published, except the public profile if I check that option above. *",
     sending: "Sending…",
     submit: "Submit",
     errorNoOffer: "Check at least one option under “What I can offer”.",
@@ -124,7 +137,11 @@ export function VoluntarioForm({ locale }: { locale: Locale }) {
 
     setLoading(true);
     try {
-      const response = await fetch("/api/voluntarios", { method: "POST", body: formData });
+      const response = await fetch("/api/voluntarios", {
+        method: "POST",
+        headers: await appCheckRequestHeaders(),
+        body: formData,
+      });
       const result = await response.json();
       if (!response.ok) {
         setError(result.error ?? t.errorGeneric);
@@ -257,6 +274,19 @@ export function VoluntarioForm({ locale }: { locale: Locale }) {
             accept=".pdf,.doc,.docx,image/*"
             className="mt-1 w-full rounded-lg border border-dashed border-border bg-bg px-3.5 py-3 text-[12.5px]"
           />
+        </label>
+      </fieldset>
+
+      <fieldset className={FIELDSET}>
+        <legend className={LEGEND}>{t.directory}</legend>
+        <label className="flex items-start gap-2.5 text-[13px] text-ink">
+          <input name="perfilPublico" type="checkbox" value="sim" className="mt-0.5 accent-primary" />
+          <span>{t.directoryOptIn}</span>
+        </label>
+        <p className="text-xs leading-5 text-muted">{t.directoryHint}</p>
+        <label className={LABEL}>
+          {t.publicContact}
+          <input name="contatoPublico" maxLength={160} placeholder={t.publicContactPlaceholder} className={INPUT} />
         </label>
       </fieldset>
 

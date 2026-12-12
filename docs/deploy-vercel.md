@@ -118,7 +118,14 @@ Atualizado em 2026-10-22.
    deploy. Até lá, os cadastros são salvos, mas não há envio de e-mail.
 2. **Firebase Authentication:** confirmar que os domínios raiz e `www` estão na lista de
    Authorized domains.
-3. Mercado Pago (Pix) real continua não implementado; a rota de simulação segue bloqueada em produção.
+3. O Pix do Mercado Pago está disponível somente em sandbox. Configure credencial `TEST-`,
+   segredo do webhook e uma URL pública HTTPS de túnel em `MERCADO_PAGO_WEBHOOK_URL`; selecione
+   o evento `payment`. Use as contas de teste de vendedor e comprador do Mercado Pago e o
+   Firebase Emulator (`FIRESTORE_EMULATOR_HOST`). O fluxo só funciona com `next dev` e o
+   emulador ativo, rejeita token de produção e não grava no Firestore real nem movimenta a
+   conta/chave Pix reais. Defina `NEXT_PUBLIC_MERCADO_PAGO_SANDBOX=true` apenas no ambiente local.
+   Para este projeto, o Firestore Emulator usa `127.0.0.1:8085` e o Auth Emulator
+   `127.0.0.1:9099`; no formulário, use o e-mail da conta compradora de teste do Mercado Pago.
 4. Sem backup automático dos dados: o Firestore não tem rotina de export configurada.
 5. **Contas e dados de teste em produção:** `servicosocial.teste1@` e
    `servicosocial.teste2@daimesolidariedade.org` (papel `assistente_social`) e os cadastros de

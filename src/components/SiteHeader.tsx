@@ -10,12 +10,12 @@ import type { PublicPageCopy } from "@/lib/types/siteContent";
 
 export function SiteHeader({ locale, copy }: { locale: Locale; copy: PublicPageCopy }) {
   const nav = [
-    [copy.navAbout, "o-que-e"],
-    [copy.navSupport, "preciso-de-ajuda"],
-    [copy.navDonate, "doar"],
+    [copy.navIntegrate, "integrar"],
+    [copy.navAbout, "integrar#o-que-e"],
     [copy.navVolunteer, "voluntariar"],
     [copy.navProject, "projetar"],
-    [copy.navIntegrate, "integrar"],
+    [copy.navSupport, "preciso-de-ajuda"],
+    [copy.navDonate, "doar"],
     [copy.navWomen, "mulheres"],
     [copy.navYouth, "juventude"],
     [copy.navNews, "noticias"],
@@ -54,7 +54,7 @@ export function SiteHeader({ locale, copy }: { locale: Locale; copy: PublicPageC
   }, [menuOpen]);
 
   return (
-    <header ref={headerRef} className="sticky top-0 z-40 border-b border-white/10 bg-[#12372B] text-white shadow-[0_8px_24px_rgba(15,45,35,.12)]">
+    <header ref={headerRef} className="site-header-green sticky top-0 z-40 border-b border-white/10 text-white shadow-[0_8px_24px_rgba(15,45,35,.12)]">
       <div className="mx-auto flex max-w-[1320px] items-center justify-between gap-2 px-3 py-3 sm:gap-4 sm:px-8">
         <Link href={`/${locale}`} className="flex min-w-0 shrink items-center gap-2 sm:gap-3" aria-label={isEnglish ? "Daime Solidariedade — home" : "Daime Solidariedade — início"}>
           <Image
@@ -113,7 +113,7 @@ export function SiteHeader({ locale, copy }: { locale: Locale; copy: PublicPageC
         id="site-navigation"
         aria-hidden={!menuOpen}
         inert={!menuOpen}
-        className={`grid border-t border-white/10 bg-[#12372B] transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none ${
+        className={`site-header-green grid border-t border-white/10 transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none ${
           menuOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
         }`}
         onKeyDown={(event) => {

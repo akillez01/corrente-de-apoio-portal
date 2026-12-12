@@ -10,7 +10,7 @@ import {
   SITUACOES_TRABALHO,
   type FormaContato,
 } from "@/lib/domain/acolhimento";
-import { auth } from "@/lib/firebase/client";
+import { appCheckRequestHeaders, auth } from "@/lib/firebase/client";
 import { MAX_UPLOAD_BYTES, MAX_UPLOAD_LABEL } from "@/lib/storage/limits";
 import {
   createUserWithEmailAndPassword,
@@ -189,7 +189,11 @@ export function AcolhimentoForm({
       formData.set("consentimentoLgpd", String(consentimento));
       files.forEach((file) => formData.append("anexos", file));
 
-      const res = await fetch("/api/pedidos", { method: "POST", body: formData });
+      const res = await fetch("/api/pedidos", {
+        method: "POST",
+        headers: await appCheckRequestHeaders(),
+        body: formData,
+      });
       const result = await res.json();
       if (!res.ok) {
         setError(result.error ?? "Não foi possível enviar o cadastro.");

@@ -4,6 +4,7 @@ import { getAdminDb } from "@/lib/firebase/admin";
 import { MAX_ATTACHMENTS_PER_REQUEST, uploadAttachment } from "@/lib/storage/attachments";
 import { MAX_UPLOAD_BYTES, MAX_UPLOAD_LABEL } from "@/lib/storage/limits";
 import { appendAuditLog } from "@/lib/audit";
+import { verifyAppCheckRequest } from "@/lib/security/appCheck";
 import { sendSystemEmailNotification } from "@/lib/notifications/systemEmail";
 import {
   CATEGORIAS_DEMANDA,
@@ -62,6 +63,10 @@ function ageFrom(dataNascimento: string): number | null {
 }
 
 export async function POST(req: Request) {
+  if (!(await verifyAppCheckRequest(req))) {
+    return NextResponse.json({ error: "Validação de segurança inválida." }, { status: 401 });
+  }
+
   const user = await getSessionUser();
   if (!user || (user.role !== "requerente" && user.role !== "admin")) {
     return NextResponse.json({ error: "Acesso negado." }, { status: 403 });

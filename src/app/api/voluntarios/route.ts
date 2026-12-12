@@ -6,6 +6,7 @@ import { sendSystemEmailNotification } from "@/lib/notifications/systemEmail";
 import { NextResponse } from "next/server";
 import { FORMAS_CONTATO } from "@/lib/domain/acolhimento";
 import { AREAS_ATUACAO, MODALIDADES, OFERTAS } from "@/lib/domain/voluntariado";
+import { verifyAppCheckRequest } from "@/lib/security/appCheck";
 
 const MAX_FILE_SIZE = MAX_UPLOAD_BYTES;
 const VOLUNTEER_AREAS = new Set<string>(AREAS_ATUACAO);
@@ -38,6 +39,10 @@ function isFile(value: FormDataEntryValue | null): value is File {
 }
 
 export async function POST(req: Request) {
+  if (!(await verifyAppCheckRequest(req))) {
+    return NextResponse.json({ error: "Validação de segurança inválida." }, { status: 401 });
+  }
+
   let formData: FormData;
   try {
     formData = await req.formData();
@@ -63,6 +68,9 @@ export async function POST(req: Request) {
   const disponibilidade = textField(formData, "disponibilidade", 200);
   const modalidade = textField(formData, "modalidade", 40);
   const concordaTermos = isChecked(formData, "concordaTermos");
+  // Diretório público da aba Integração: só entra quem marcou, e só depois da moderação.
+  const perfilPublico = isChecked(formData, "perfilPublico");
+  const contatoPublico = perfilPublico ? textField(formData, "contatoPublico", 160) : "";
 
   if (
     !nomeCompleto ||
@@ -136,6 +144,10 @@ export async function POST(req: Request) {
     modalidade: modalidade || null,
     documento,
     consentimentoEm: now,
+    perfilPublico,
+    perfilPublicoStatus: perfilPublico ? "pendente" : null,
+    perfilPublicoConsentimentoEm: perfilPublico ? now : null,
+    contatoPublico: contatoPublico || null,
     status: "novo",
     criadoEm: now,
     atualizadoEm: now,

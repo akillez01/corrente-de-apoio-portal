@@ -17,6 +17,17 @@ export type CampaignStatus =
   | "arquivado";
 
 export type DonationMethod = "pix" | "paypal";
+export type DonationStatus =
+  | "creating"
+  | "pending"
+  | "approved"
+  | "authorized"
+  | "in_process"
+  | "in_mediation"
+  | "rejected"
+  | "cancelled"
+  | "refunded"
+  | "charged_back";
 
 export interface Campaign {
   id: string;
@@ -54,6 +65,9 @@ export interface Donation {
   nome?: string;
   externalId: string;
   criadoEm: string;
+  status?: DonationStatus;
+  feeAmount?: number;
+  netAmount?: number | null;
 }
 
 export interface Transfer {
@@ -242,6 +256,13 @@ export interface DaimePoint {
   pais: string;
   contatoAcolhimento: string;
   siteOuInstagram: string | null;
+  // Campos da aba Integração (cadastros antigos podem não ter).
+  dirigente?: string | null;
+  diasTrabalho?: string | null;
+  historia?: string | null;
+  fotoUrl?: string | null;
+  latitude?: number | null;
+  longitude?: number | null;
   cadastradoPorEmail: string;
   status: ModerationStatus;
   moderadoPor?: string;

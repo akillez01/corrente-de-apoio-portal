@@ -3,15 +3,19 @@ import { revalidatePath } from "next/cache";
 import { appendAuditLog } from "@/lib/audit";
 import { getSessionUser } from "@/lib/auth/session";
 import { POINTS_COLLECTION, PROJECTS_COLLECTION } from "@/lib/data/network";
+import { VOLUNTEERS_COLLECTION } from "@/lib/data/volunteers";
 import { getAdminDb } from "@/lib/firebase/admin";
 import { locales } from "@/lib/i18n/config";
 
+// statusField: inscrições de voluntários já usam "status" para o fluxo interno, então o
+// perfil público tem a própria situação de moderação.
 const TARGETS = {
-  projeto: { collection: PROJECTS_COLLECTION, page: "projetar" },
-  ponto: { collection: POINTS_COLLECTION, page: "integrar" },
+  projeto: { collection: PROJECTS_COLLECTION, page: "projetar", statusField: "status", prefix: "" },
+  ponto: { collection: POINTS_COLLECTION, page: "integrar", statusField: "status", prefix: "" },
+  voluntario: { collection: VOLUNTEERS_COLLECTION, page: "integrar", statusField: "perfilPublicoStatus", prefix: "perfilPublico" },
 } as const;
 
-// Aprova, reprova ou retira do ar projetos e pontos enviados pelo portal.
+// Aprova, reprova ou retira do ar projetos, igrejas e perfis públicos de voluntários.
 export async function PATCH(req: Request) {
   const user = await getSessionUser();
   if (!user || (user.role !== "editor_conteudo" && user.role !== "admin")) {
@@ -33,15 +37,20 @@ export async function PATCH(req: Request) {
   const ref = getAdminDb().collection(target.collection).doc(body.id);
   const snapshot = await ref.get();
   if (!snapshot.exists) return NextResponse.json({ error: "Registro não encontrado." }, { status: 404 });
+  // Voluntário só pode ir ao ar se ele mesmo autorizou o perfil público.
+  if (body.tipo === "voluntario" && snapshot.get("perfilPublico") !== true) {
+    return NextResponse.json({ error: "Esta pessoa não autorizou o perfil público." }, { status: 400 });
+  }
 
   const ator = user.nome ?? user.email ?? user.uid;
   const now = new Date().toISOString();
+  const publicadoEmField = target.prefix ? `${target.prefix}PublicadoEm` : "publicadoEm";
   await ref.update({
-    status,
-    moderadoPor: ator,
-    moderadoEm: now,
+    [target.statusField]: status,
+    [target.prefix ? `${target.prefix}ModeradoPor` : "moderadoPor"]: ator,
+    [target.prefix ? `${target.prefix}ModeradoEm` : "moderadoEm"]: now,
     atualizadoEm: now,
-    ...(status === "aprovado" && !snapshot.get("publicadoEm") ? { publicadoEm: now } : {}),
+    ...(status === "aprovado" && !snapshot.get(publicadoEmField) ? { [publicadoEmField]: now } : {}),
   });
   await appendAuditLog({ tipo: `${body.tipo}_${status}`, ator, alvo: body.id });
 

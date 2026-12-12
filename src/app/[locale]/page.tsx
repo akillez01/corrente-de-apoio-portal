@@ -62,56 +62,59 @@ export default async function PortalPublicoPage({
 
   return (
     <main className="bg-[#F8F7F1] text-[#193B2F]">
-      <section className={heroImageUrl ? "grid lg:min-h-[calc(100vh-120px)] lg:grid-cols-2" : "bg-[linear-gradient(135deg,#F8F7F1_0%,#E7EDE4_100%)]"}>
+      <section className={heroImageUrl ? "grid lg:min-h-[clamp(580px,calc(100svh-7rem),760px)] lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)]" : "bg-[#E7EDE4]"}>
           {heroImageUrl && (
-            <div className="relative min-h-[38vh] overflow-hidden bg-[#EAE6D8] sm:min-h-[48vh] lg:min-h-full">
+            <div className="relative min-h-[36svh] overflow-hidden bg-[#EAE6D8] sm:min-h-[42svh] lg:min-h-full">
               <Image
                 src={heroImageUrl}
                 alt={heroImageAlt}
                 fill
                 priority
-                sizes="(min-width: 1024px) 50vw, 100vw"
-                className="object-cover object-[center_35%]"
+                sizes="(min-width: 1024px) 46vw, 100vw"
+                className="object-cover object-[center_32%]"
               />
             </div>
           )}
-          <div className={`flex flex-col justify-center px-6 py-12 sm:px-10 sm:py-16 lg:px-12 lg:py-16 xl:px-20 ${heroImageUrl ? "" : "mx-auto w-full max-w-[1000px]"}`}>
-            <p className="text-[11px] font-semibold uppercase tracking-[.2em] text-[#A17D3B]">
-              {t.eyebrow}
-            </p>
-            <h1 className="mt-4 max-w-[600px] text-balance font-serif text-[clamp(40px,5vw,68px)] font-medium leading-[1.05] tracking-[-.035em]">
+          <div className={`flex flex-col justify-center px-6 py-10 sm:px-10 sm:py-14 lg:px-[clamp(2rem,5vw,5rem)] lg:py-12 ${heroImageUrl ? "mx-auto w-full max-w-[960px]" : "mx-auto w-full max-w-[1000px]"}`}>
+            <h1 className="max-w-[720px] text-balance font-serif text-[clamp(40px,4.2vw,64px)] font-medium leading-[1.04] tracking-[-.035em]">
               {t.title}
             </h1>
-            <div className="mt-7 max-w-[680px] space-y-5 border-l-2 border-[#D8C79F] pl-5 sm:pl-7">
-              <p className="text-base leading-8 text-[#56695D] sm:text-lg sm:leading-9">
+            <div className="mt-6 max-w-[700px]">
+              <p className="text-[17px] leading-7 text-[#465B50] sm:text-lg sm:leading-8">
                 {t.intro1}
               </p>
-              <details className="group md:hidden">
-                <summary className="inline-flex cursor-pointer list-none items-center gap-2 rounded-full border border-[#2A6249]/30 px-5 py-2.5 text-sm font-semibold text-[#2A6249] transition hover:bg-[#EFF4EF] [&::-webkit-details-marker]:hidden">
+              <details className="group mt-3">
+                <summary className="inline-flex cursor-pointer list-none items-center gap-2 py-2 text-sm font-semibold text-[#2A6249] transition hover:text-[#193B2F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A17D3B] [&::-webkit-details-marker]:hidden">
                   <span>{t.readMore}</span>
                   <span aria-hidden="true" className="transition-transform group-open:rotate-180">⌄</span>
                 </summary>
-                <div className="mt-5 space-y-5">
+                <div className="mt-2 space-y-4">
                   {[t.intro2, t.intro3].map((paragraph) => (
                     <p
                       key={paragraph}
-                      className="text-base leading-8 text-[#56695D]"
+                      className="text-[17px] leading-7 text-[#465B50] sm:text-lg sm:leading-8"
                     >
                       {paragraph}
                     </p>
                   ))}
                 </div>
               </details>
-              <div className="hidden space-y-5 md:block">
-                {[t.intro2, t.intro3].map((paragraph) => (
-                  <p
-                    key={paragraph}
-                    className="text-base leading-8 text-[#56695D] sm:text-lg sm:leading-9"
-                  >
-                    {paragraph}
-                  </p>
-                ))}
-              </div>
+            </div>
+            <div className="mt-5 flex flex-wrap items-center gap-2 sm:mt-6 sm:gap-3">
+              <Link
+                href={`/${l}/preciso-de-ajuda`}
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#2A6249] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#193B2F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A17D3B] focus-visible:ring-offset-2"
+              >
+                {paths[0].title}
+                <span aria-hidden="true">→</span>
+              </Link>
+              <Link
+                href={`/${l}/voluntariar`}
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-4 py-3 text-sm font-semibold text-[#2A6249] transition hover:bg-[#E9EDE5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A17D3B]"
+              >
+                {paths[2].title}
+                <span aria-hidden="true">→</span>
+              </Link>
             </div>
           </div>
       </section>
@@ -125,7 +128,7 @@ export default async function PortalPublicoPage({
               {t.pathsTitle}
             </h2>
           </div>
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="mt-12 grid gap-4 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5">
             {paths.map((path) => (
               <Link
                 key={path.href}
@@ -149,7 +152,7 @@ export default async function PortalPublicoPage({
           </div>
           <div className="mt-10 text-center">
             <Link
-              href={`/${l}/o-que-e`}
+              href={`/${l}/integrar#o-que-e`}
               className="inline-flex items-center justify-center gap-2 rounded-full border border-[#2A6249]/40 px-6 py-3.5 text-sm font-semibold text-[#2A6249] transition hover:bg-[#EFF4EF]"
             >
               {t.aboutLinkLabel}

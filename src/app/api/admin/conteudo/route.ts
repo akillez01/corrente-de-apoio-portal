@@ -12,7 +12,7 @@ import {
 const ROUTES: Record<PublicPageId, string[]> = {
   global: ["/[locale]"],
   home: ["/[locale]"],
-  about: ["/[locale]/o-que-e"],
+  about: ["/[locale]/integrar"],
   support: ["/[locale]/preciso-de-ajuda"],
   volunteering: ["/[locale]/voluntariar"],
   projects: ["/[locale]/projetar", "/[locale]/projetar/[slug]"],

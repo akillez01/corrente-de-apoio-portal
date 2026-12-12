@@ -1,7 +1,13 @@
 import { getApps, initializeApp, type FirebaseOptions } from "firebase/app";
-import { connectAuthEmulator, GoogleAuthProvider, getAuth } from "firebase/auth";
+import {
+  getToken,
+  initializeAppCheck,
+  ReCaptchaEnterpriseProvider,
+  ReCaptchaV3Provider,
+  type AppCheck,
+} from "firebase/app-check";
+import { connectAuthEmulator, getAuth, GoogleAuthProvider } from "firebase/auth";
 import { connectFirestoreEmulator, getFirestore } from "firebase/firestore";
-import { initializeAppCheck, ReCaptchaV3Provider } from "firebase/app-check";
 
 const firebaseConfig: FirebaseOptions = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
@@ -24,7 +30,10 @@ declare global {
   var __cdaAppCheckInitialized: boolean | undefined;
 }
 
-const useEmulators = process.env.NEXT_PUBLIC_USE_FIREBASE_EMULATORS === "true";
+const useEmulators =
+  process.env.NODE_ENV !== "production" &&
+  process.env.NEXT_PUBLIC_USE_FIREBASE_EMULATORS === "true";
+let appCheckInstance: AppCheck | null = null;
 
 if (useEmulators && !globalThis.__cdaEmulatorsConnected) {
   // Em HMR/reloads parciais o app pode ja existir; conectamos os emuladores
@@ -34,19 +43,39 @@ if (useEmulators && !globalThis.__cdaEmulatorsConnected) {
   globalThis.__cdaEmulatorsConnected = true;
 }
 
-// App Check anexa um token de atestação (reCAPTCHA v3) a toda chamada do SDK
+// App Check anexa um token de atestação a toda chamada do SDK
 // cliente para o Firebase Auth, barrando automação/bot de sign-up. Só roda no
 // navegador (nunca durante build/SSR) e é pulado no emulador local.
 const appCheckSiteKey = process.env.NEXT_PUBLIC_FIREBASE_APPCHECK_SITE_KEY;
+const appCheckProvider = process.env.NEXT_PUBLIC_FIREBASE_APPCHECK_PROVIDER ?? "v3";
 if (
   typeof window !== "undefined" &&
   !useEmulators &&
   appCheckSiteKey &&
   !globalThis.__cdaAppCheckInitialized
 ) {
-  initializeAppCheck(app, {
-    provider: new ReCaptchaV3Provider(appCheckSiteKey),
+  appCheckInstance = initializeAppCheck(app, {
+    provider:
+      appCheckProvider === "enterprise"
+        ? new ReCaptchaEnterpriseProvider(appCheckSiteKey)
+        : new ReCaptchaV3Provider(appCheckSiteKey),
     isTokenAutoRefreshEnabled: true,
   });
   globalThis.__cdaAppCheckInitialized = true;
+}
+
+export async function appCheckRequestHeaders(): Promise<Record<string, string>> {
+  if (
+    useEmulators ||
+    process.env.NEXT_PUBLIC_FIREBASE_APPCHECK_ENFORCE !== "true"
+  ) {
+    return {};
+  }
+  if (!appCheckInstance) {
+    throw new Error(
+      "App Check está exigido, mas a chave pública do provedor não foi configurada.",
+    );
+  }
+  const { token } = await getToken(appCheckInstance);
+  return { "X-Firebase-AppCheck": token };
 }
