@@ -50,7 +50,7 @@ export function PrioridadePanel({
     <section className="flex flex-col gap-3 rounded-2xl border border-border bg-white p-4 sm:p-5">
       <div>
         <h2 className="font-serif text-xl font-semibold">Prioridade do caso</h2>
-        <p className="mt-1 text-[12.5px] text-muted">
+        <p className="mt-1 text-[13px] text-muted">
           Sua avaliação define a ordem nas filas e se a campanha aparece como urgente.
           {" "}No cadastro, a pessoa marcou: <b>{urgenteInformado ? "situação urgente" : "não urgente"}</b>.
         </p>
@@ -75,7 +75,7 @@ export function PrioridadePanel({
           );
         })}
       </div>
-      <p className="text-[12px] text-muted">
+      <p className="text-[13px] text-muted">
         {prioridade
           ? `Definida por ${prioridade.por} em ${new Date(prioridade.em).toLocaleString("pt-BR")}.`
           : "Ainda não avaliada pelo Serviço Social."}

@@ -67,12 +67,12 @@ export function CuradoriaActions({ request }: { request: SupportRequest }) {
 
   return (
     <div>
-      <p className="mb-3 text-[12.5px] text-muted">
+      <p className="mb-3 text-[13px] text-muted">
         Para <b>aprovar como campanha</b>, preencha título, meta e texto público (obrigatórios).
         Para reprovar ou enviar para alinhamento, eles não são necessários.
       </p>
       <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-[1fr_200px]">
-        <label className="text-[11.5px] font-semibold uppercase tracking-wider text-muted">
+        <label className="text-[13px] font-semibold text-muted">
           Título público da campanha *
           <input
             value={titulo}
@@ -81,7 +81,7 @@ export function CuradoriaActions({ request }: { request: SupportRequest }) {
             className={`${FIELD} ${border("titulo")}`}
           />
         </label>
-        <label className="text-[11.5px] font-semibold uppercase tracking-wider text-muted">
+        <label className="text-[13px] font-semibold text-muted">
           Meta (R$) *
           <input
             inputMode="decimal"
@@ -90,12 +90,12 @@ export function CuradoriaActions({ request }: { request: SupportRequest }) {
             onChange={(e) => setMeta(e.target.value)}
             className={`${FIELD} ${border("meta")}`}
           />
-          <span className="mt-1 block text-[11px] normal-case tracking-normal">
+          <span className="mt-1 block text-[13px] normal-case tracking-normal">
             {meta && metaValue > 0 ? `= R$ ${formatBRL(metaValue)}` : meta ? "Valor inválido" : ""}
           </span>
         </label>
       </div>
-      <h4 className="mb-2 text-[11.5px] font-semibold uppercase tracking-wider text-muted">
+      <h4 className="mb-2 text-[13px] font-semibold text-muted">
         Texto público revisado pela curadoria *
       </h4>
       <textarea
@@ -104,7 +104,7 @@ export function CuradoriaActions({ request }: { request: SupportRequest }) {
         placeholder="Texto que aparecerá na página da campanha. Separe parágrafos com uma linha em branco."
         className={`mb-4 min-h-[140px] w-full resize-y rounded-xl border bg-white p-3.5 text-[13.5px] outline-none focus:border-primary ${border("texto")}`}
       />
-      <h4 className="mb-2 text-[11.5px] font-semibold uppercase tracking-wider text-muted">
+      <h4 className="mb-2 text-[13px] font-semibold text-muted">
         Mensagem para o requerente (opcional, usada ao enviar para alinhamento)
       </h4>
       <textarea

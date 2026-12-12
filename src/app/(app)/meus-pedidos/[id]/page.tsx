@@ -123,7 +123,7 @@ export default async function MeuPedidoPage({ params }: { params: Promise<{ id: 
           <Row label="Moradia" value={socio?.situacaoHabitacional} />
           <Row label="Seu relato" value={request.descricao} />
         </dl>
-        <p className="mt-3 text-[12px] text-muted">
+        <p className="mt-3 text-[13px] text-muted">
           Algum dado mudou (telefone, endereço, situação da família)? Avise a equipe pela conversa acima.
         </p>
       </details>

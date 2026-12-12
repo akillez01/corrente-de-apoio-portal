@@ -25,7 +25,7 @@ export default async function FinanceiroPage() {
     <div>
       <div className="mb-5 flex flex-wrap items-center gap-3.5">
         <h1 className="font-serif text-2xl font-semibold">Repasses</h1>
-        <span className="rounded-full border border-[#F2CBB5] bg-[#FDECE3] px-2.5 py-1 text-[11.5px] font-semibold text-urgent">
+        <span className="rounded-full border border-[#F2CBB5] bg-[#FDECE3] px-2.5 py-1 text-[13px] font-semibold text-urgent">
           Sessão: {user.nome} · financeiro
         </span>
       </div>
@@ -55,7 +55,7 @@ export default async function FinanceiroPage() {
         </div>
       ) : (
         <div className="overflow-hidden rounded-2xl border border-border bg-white">
-          <div className="grid grid-cols-[2.2fr_1fr_1fr_.9fr_auto] gap-3 bg-bg px-4.5 py-3 text-[11px] font-semibold uppercase tracking-wider text-muted">
+          <div className="grid grid-cols-[2.2fr_1fr_1fr_.9fr_auto] gap-3 bg-bg px-4.5 py-3 text-[13px] font-semibold text-muted">
             <span>Campanha</span>
             <span>Arrecadado</span>
             <span>Atualizada em</span>
@@ -71,8 +71,8 @@ export default async function FinanceiroPage() {
                 <div className="font-semibold">{campaign.titulo}</div>
                 <div className="text-xs text-muted">{campaign.categoria}</div>
               </div>
-              <div className="font-mono text-[12.5px]">R$ {formatBRL(campaign.arrecadado)}</div>
-              <div className="font-mono text-[12.5px] text-muted">
+              <div className="tabular-nums text-[13px]">R$ {formatBRL(campaign.arrecadado)}</div>
+              <div className="tabular-nums text-[13px] text-muted">
                 {new Date(campaign.atualizadoEm).toLocaleDateString("pt-BR")}
               </div>
               <div>
@@ -86,7 +86,7 @@ export default async function FinanceiroPage() {
                     bloqueadoPorSegregacao={campaign.aprovadoPorUid === user.uid}
                   />
                 ) : (
-                  <span className="text-[11.5px] text-muted">Concluído</span>
+                  <span className="text-[13px] text-muted">Concluído</span>
                 )}
               </div>
             </div>

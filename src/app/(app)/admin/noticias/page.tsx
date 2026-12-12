@@ -38,8 +38,8 @@ export default async function AdminNoticiasPage() {
               <span
                 className={
                   article.status === "publicado"
-                    ? "rounded-full bg-[#EDF6EF] px-2.5 py-1 text-[11.5px] font-semibold text-[#2F6B4F]"
-                    : "rounded-full bg-[#F0F0F0] px-2.5 py-1 text-[11.5px] font-semibold text-[#555555]"
+                    ? "rounded-full bg-[#EDF6EF] px-2.5 py-1 text-[13px] font-semibold text-[#2F6B4F]"
+                    : "rounded-full bg-[#F0F0F0] px-2.5 py-1 text-[13px] font-semibold text-[#555555]"
                 }
               >
                 {article.status === "publicado" ? "Publicada" : "Rascunho"}

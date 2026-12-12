@@ -57,7 +57,7 @@ export function ConfirmarRepasseForm({
       <div onClick={(e) => e.stopPropagation()} className="w-full max-w-[420px] rounded-2xl bg-white p-6">
         <h3 className="font-serif text-xl font-semibold">Confirmar repasse</h3>
         <form onSubmit={handleSubmit} className="mt-4 flex flex-col gap-3">
-          <label className="text-[12.5px] font-semibold text-muted">
+          <label className="text-[13px] font-semibold text-muted">
             Valor repassado (R$)
             <input
               type="number"
@@ -69,7 +69,7 @@ export function ConfirmarRepasseForm({
               className="mt-1 w-full rounded-lg border border-border bg-white px-3 py-2 text-sm outline-none focus:border-primary"
             />
           </label>
-          <label className="text-[12.5px] font-semibold text-muted">
+          <label className="text-[13px] font-semibold text-muted">
             Data do repasse
             <input
               type="date"
@@ -79,14 +79,14 @@ export function ConfirmarRepasseForm({
               className="mt-1 w-full rounded-lg border border-border bg-white px-3 py-2 text-sm outline-none focus:border-primary"
             />
           </label>
-          <label className="text-[12.5px] font-semibold text-muted">
+          <label className="text-[13px] font-semibold text-muted">
             Comprovante do repasse (obrigatório, até {MAX_UPLOAD_LABEL})
             <input
               type="file"
               required
               accept="image/*,.pdf"
               onChange={(e) => setFile(e.target.files?.[0] ?? null)}
-              className="mt-1 w-full rounded-lg border border-dashed border-border bg-bg px-3 py-2.5 text-[12.5px]"
+              className="mt-1 w-full rounded-lg border border-dashed border-border bg-bg px-3 py-2.5 text-[13px]"
             />
           </label>
           {error && <p className="text-[13px] text-urgent">{error}</p>}

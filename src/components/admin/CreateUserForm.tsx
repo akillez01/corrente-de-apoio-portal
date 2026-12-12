@@ -68,10 +68,10 @@ export function CreateUserForm() {
       {created ? (
         <div className="rounded-xl border border-border bg-bg p-3.5 text-[13px]">
           <p className="mb-2">
-            Conta criada para <span className="font-mono">{created.email}</span>. Repasse a senha
+            Conta criada para <span className="tabular-nums">{created.email}</span>. Repasse a senha
             abaixo — ela não será mostrada de novo:
           </p>
-          <p className="mb-3 rounded-lg bg-white px-3 py-2 font-mono text-[13px]">
+          <p className="mb-3 rounded-lg bg-white px-3 py-2 tabular-nums text-[13px]">
             {created.senha}
           </p>
           <button
@@ -80,7 +80,7 @@ export function CreateUserForm() {
               setCreated(null);
               setOpen(false);
             }}
-            className="rounded-lg border border-border px-3 py-1.5 text-[12.5px] hover:border-primary"
+            className="rounded-lg border border-border px-3 py-1.5 text-[13px] hover:border-primary"
           >
             Fechar
           </button>
@@ -88,7 +88,7 @@ export function CreateUserForm() {
       ) : (
         <form onSubmit={handleSubmit} className="flex flex-wrap items-end gap-2.5">
           <div className="flex flex-col gap-1">
-            <label className="text-[11px] uppercase tracking-wider text-muted">Nome</label>
+            <label className="text-[13px] text-muted">Nome</label>
             <input
               required
               value={nome}
@@ -97,7 +97,7 @@ export function CreateUserForm() {
             />
           </div>
           <div className="flex flex-col gap-1">
-            <label className="text-[11px] uppercase tracking-wider text-muted">E-mail</label>
+            <label className="text-[13px] text-muted">E-mail</label>
             <input
               type="email"
               required
@@ -107,7 +107,7 @@ export function CreateUserForm() {
             />
           </div>
           <div className="flex flex-col gap-1">
-            <label className="text-[11px] uppercase tracking-wider text-muted">Papel</label>
+            <label className="text-[13px] text-muted">Papel</label>
             <select
               value={role}
               onChange={(e) => setRole(e.target.value as Role)}
@@ -134,7 +134,7 @@ export function CreateUserForm() {
           >
             Cancelar
           </button>
-          {error && <p className="w-full text-[12px] text-urgent">{error}</p>}
+          {error && <p className="w-full text-[13px] text-urgent">{error}</p>}
         </form>
       )}
     </div>

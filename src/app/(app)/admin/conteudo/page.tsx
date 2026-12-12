@@ -39,8 +39,8 @@ export default async function AdminConteudoPage({
             href={`/admin/conteudo?page=${id}&locale=${locale}`}
             className={
               id === pageId
-                ? "rounded-lg bg-primary px-3 py-1.5 text-[12.5px] font-semibold text-white"
-                : "rounded-lg border border-border px-3 py-1.5 text-[12.5px] font-semibold text-muted hover:bg-bg"
+                ? "rounded-lg bg-primary px-3 py-1.5 text-[13px] font-semibold text-white"
+                : "rounded-lg border border-border px-3 py-1.5 text-[13px] font-semibold text-muted hover:bg-bg"
             }
           >
             {PUBLIC_PAGE_LABELS[id]}
@@ -54,8 +54,8 @@ export default async function AdminConteudoPage({
             href={`/admin/conteudo?page=${pageId}&locale=${l}`}
             className={
               l === locale
-                ? "rounded-lg bg-primary px-3 py-1.5 text-[12.5px] font-semibold text-white"
-                : "rounded-lg border border-border px-3 py-1.5 text-[12.5px] font-semibold text-muted hover:bg-bg"
+                ? "rounded-lg bg-primary px-3 py-1.5 text-[13px] font-semibold text-white"
+                : "rounded-lg border border-border px-3 py-1.5 text-[13px] font-semibold text-muted hover:bg-bg"
             }
           >
             {LOCALE_LABEL[l]}

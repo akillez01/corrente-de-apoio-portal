@@ -48,9 +48,9 @@ export function ResetPasswordButton({
 
   if (senha) {
     return (
-      <div className="flex flex-col gap-1 rounded-lg border border-border bg-bg p-2 text-[11.5px]">
+      <div className="flex flex-col gap-1 rounded-lg border border-border bg-bg p-2 text-[13px]">
         <span>Nova senha de {nome} (não será mostrada de novo):</span>
-        <span className="rounded bg-white px-2 py-1 font-mono text-[12.5px]">{senha}</span>
+        <span className="rounded bg-white px-2 py-1 tabular-nums text-[13px]">{senha}</span>
         <div className="flex gap-1.5">
           <button
             type="button"
@@ -77,12 +77,12 @@ export function ResetPasswordButton({
   if (confirming) {
     return (
       <div className="flex items-center gap-1.5">
-        <span className="text-[11px] text-muted">Redefinir senha de {nome}?</span>
+        <span className="text-[13px] text-muted">Redefinir senha de {nome}?</span>
         <button
           type="button"
           onClick={handleReset}
           disabled={loading}
-          className="rounded-lg bg-primary px-2 py-1 text-[11px] font-semibold text-white disabled:opacity-60"
+          className="rounded-lg bg-primary px-2 py-1 text-[13px] font-semibold text-white disabled:opacity-60"
         >
           {loading ? "Gerando..." : "Confirmar"}
         </button>
@@ -90,7 +90,7 @@ export function ResetPasswordButton({
           type="button"
           onClick={() => setConfirming(false)}
           disabled={loading}
-          className="rounded-lg border border-border px-2 py-1 text-[11px] text-muted"
+          className="rounded-lg border border-border px-2 py-1 text-[13px] text-muted"
         >
           Cancelar
         </button>
@@ -103,11 +103,11 @@ export function ResetPasswordButton({
       <button
         type="button"
         onClick={() => setConfirming(true)}
-        className="rounded-lg border border-border px-2.5 py-1.5 text-[12px] font-semibold hover:border-primary"
+        className="rounded-lg border border-border px-2.5 py-1.5 text-[13px] font-semibold hover:border-primary"
       >
         Redefinir senha
       </button>
-      {error && <p className="mt-1 text-[11px] text-urgent">{error}</p>}
+      {error && <p className="mt-1 text-[13px] text-urgent">{error}</p>}
     </div>
   );
 }

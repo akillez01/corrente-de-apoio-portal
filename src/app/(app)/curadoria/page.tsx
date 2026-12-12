@@ -43,7 +43,7 @@ export default async function CuradoriaFilaPage({ searchParams }: { searchParams
     <div>
       <div className="mb-5 flex flex-wrap items-center gap-3.5">
         <h1 className="font-serif text-2xl font-semibold">Fila de triagem</h1>
-        <span className="rounded-full border border-[#EBD9A8] bg-[#FDF3DC] px-2.5 py-1 text-[11.5px] font-semibold text-[#8A6414]">
+        <span className="rounded-full border border-[#EBD9A8] bg-[#FDF3DC] px-2.5 py-1 text-[13px] font-semibold text-[#8A6414]">
           Sessão: {user.nome} · curadoria
         </span>
       </div>
@@ -69,7 +69,7 @@ export default async function CuradoriaFilaPage({ searchParams }: { searchParams
         <KpiCard label="Pedidos urgentes" value={String(urgentes)} />
         <KpiCard label="Em alinhamento" value={String(emAlinhamento)} />
         <KpiCard
-          label="Meta em analise"
+          label="Meta em análise"
           value={`R$ ${formatBRL(metaFila)}`}
           hint={`${pendentesIniciais} pedido(s) aguardando primeira conclusao`}
         />
@@ -118,7 +118,7 @@ export default async function CuradoriaFilaPage({ searchParams }: { searchParams
         </div>
       ) : (
         <div className="overflow-hidden rounded-2xl border border-border bg-white">
-          <div className="grid grid-cols-[2.2fr_.8fr_.9fr_.9fr_auto] gap-3 bg-bg px-4.5 py-3 text-[11px] font-semibold uppercase tracking-wider text-muted">
+          <div className="grid grid-cols-[2.2fr_.8fr_.9fr_.9fr_auto] gap-3 bg-bg px-4.5 py-3 text-[13px] font-semibold text-muted">
             <span>Pedido</span>
             <span>Categoria</span>
             <span>Meta sugerida</span>
@@ -135,19 +135,19 @@ export default async function CuradoriaFilaPage({ searchParams }: { searchParams
                 <div className="text-xs text-muted">{request.requerenteNome}</div>
                 <PrioridadeBadge request={request} />
                 {request.encaminhamentoCampanha && (
-                  <span className="mt-1 inline-block rounded-full bg-[#E3EEFB] px-2 py-0.5 text-[11px] font-semibold text-[#2B5AA0]">
+                  <span className="mt-1 inline-block rounded-full bg-[#E3EEFB] px-2 py-0.5 text-[13px] font-semibold text-[#2B5AA0]">
                     Encaminhado pelo Serviço Social
                   </span>
                 )}
               </div>
               <div className="text-muted">{request.categoria}</div>
-              <div className="font-mono text-[12.5px]">{request.meta > 0 ? `R$ ${formatBRL(request.meta)}` : "a definir"}</div>
+              <div className="tabular-nums text-[13px]">{request.meta > 0 ? `R$ ${formatBRL(request.meta)}` : "a definir"}</div>
               <div>
                 <StatusChip status={request.status} />
               </div>
               <Link
                 href={`/curadoria/${request.id}`}
-                className="whitespace-nowrap rounded-lg border border-border bg-bg px-3.5 py-1.5 text-[12.5px] font-semibold transition hover:border-primary"
+                className="whitespace-nowrap rounded-lg border border-border bg-bg px-3.5 py-1.5 text-[13px] font-semibold transition hover:border-primary"
               >
                 {request.status === "em_alinhamento" ? "Continuar" : "Analisar"}
               </Link>
@@ -158,7 +158,7 @@ export default async function CuradoriaFilaPage({ searchParams }: { searchParams
 
       <Pagination action="/curadoria" params={params} page={page} />
 
-      <p className="mt-3.5 text-[12.5px] text-muted">
+      <p className="mt-3.5 text-[13px] text-muted">
         Fluxo: submetido → análise/alinhamento → aprovação da curadoria → publicação pelo admin
         em “Publicar campanhas”. Só campanhas publicadas aparecem no portal.
       </p>

@@ -21,7 +21,7 @@ export function SiteFooter({ locale, copy }: { locale: Locale; copy: PublicPageC
   return (
     <footer id="site-footer" className="bg-[#102F25] px-5 py-10 text-white sm:px-8">
       <div className="mx-auto max-w-[1180px]">
-        <div className="grid gap-8 border-b border-white/15 pb-8 md:grid-cols-[1fr_1.2fr_.8fr]">
+        <div className="grid gap-8 pb-10 md:grid-cols-[1fr_1.2fr_.8fr]">
           <div>
             <Link href={`/${locale}`} className="font-serif text-xl font-semibold">
               {copy.siteName}
@@ -59,7 +59,7 @@ export function SiteFooter({ locale, copy }: { locale: Locale; copy: PublicPageC
             </a>
           </div>
         </div>
-        <div className="flex flex-col gap-2 pt-5 text-[11px] text-white/55 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-2 pt-5 text-[13px] text-white/70 sm:flex-row sm:items-center sm:justify-between">
           <span>© 2026 {copy.siteName} · ICEFLU</span>
           <span>{copy.rightsLine}</span>
         </div>

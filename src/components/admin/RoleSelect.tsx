@@ -53,7 +53,7 @@ export function RoleSelect({
         value={role}
         disabled={disabled || loading}
         onChange={(e) => handleChange(e.target.value as Role)}
-        className="rounded-lg border border-border bg-white px-2.5 py-1.5 text-[12.5px] outline-none focus:border-primary disabled:opacity-60"
+        className="rounded-lg border border-border bg-white px-2.5 py-1.5 text-[13px] outline-none focus:border-primary disabled:opacity-60"
       >
         {ROLES.map((r) => (
           <option key={r} value={r}>
@@ -61,7 +61,7 @@ export function RoleSelect({
           </option>
         ))}
       </select>
-      {error && <p className="mt-1 text-[11px] text-urgent">{error}</p>}
+      {error && <p className="mt-1 text-[13px] text-urgent">{error}</p>}
     </div>
   );
 }

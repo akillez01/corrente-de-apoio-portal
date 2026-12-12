@@ -143,13 +143,13 @@ export function DocumentosPanel({
     <section className="flex flex-col gap-4 rounded-2xl border border-border bg-white p-4 sm:p-5">
       <div>
         <h2 className="font-serif text-xl font-semibold">Relatórios, documentos, fotos e vídeos</h2>
-        <p className="mt-1 text-[12.5px] text-muted">
+        <p className="mt-1 text-[13px] text-muted">
           🔒 Arquivos sigilosos do atendimento. Só a equipe do Serviço Social vê; a pessoa atendida não tem acesso.
         </p>
       </div>
 
       <form onSubmit={enviar} className="flex flex-col gap-3 rounded-xl border border-dashed border-border bg-bg p-3.5">
-        <label className="text-[12.5px] font-semibold text-muted">
+        <label className="text-[13px] font-semibold text-muted">
           Arquivos ({LIMITS_LABEL})
           <input
             ref={inputRef}
@@ -159,11 +159,11 @@ export function DocumentosPanel({
             accept={ACCEPT_ATTR}
             disabled={busy}
             onChange={(e) => escolher(e.target.files)}
-            className="mt-1 block w-full rounded-lg border border-border bg-white px-3 py-2.5 text-[12.5px] font-normal text-ink"
+            className="mt-1 block w-full rounded-lg border border-border bg-white px-3 py-2.5 text-[13px] font-normal text-ink"
           />
         </label>
         {files.length > 0 && (
-          <ul className="flex flex-col gap-1 text-[12px] text-muted">
+          <ul className="flex flex-col gap-1 text-[13px] text-muted">
             {files.map((file) => (
               <li key={`${file.name}-${file.size}`} className="truncate">
                 {file.name} · {formatBytes(file.size)}
@@ -172,7 +172,7 @@ export function DocumentosPanel({
           </ul>
         )}
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-[180px_1fr]">
-          <label className="text-[12.5px] font-semibold text-muted">
+          <label className="text-[13px] font-semibold text-muted">
             Tipo
             <select
               value={tipo}
@@ -187,7 +187,7 @@ export function DocumentosPanel({
               ))}
             </select>
           </label>
-          <label className="text-[12.5px] font-semibold text-muted">
+          <label className="text-[13px] font-semibold text-muted">
             Descrição (opcional)
             <input
               type="text"
@@ -202,7 +202,7 @@ export function DocumentosPanel({
         </div>
 
         {progress && (
-          <div role="status" aria-live="polite" className="text-[12.5px] text-muted">
+          <div role="status" aria-live="polite" className="text-[13px] text-muted">
             Enviando {progress.total > 1 ? `${progress.index} de ${progress.total}: ` : ""}
             {progress.nome} — {progress.percent}%
             <div className="mt-1 h-2 overflow-hidden rounded-full bg-border">
@@ -229,7 +229,7 @@ export function DocumentosPanel({
         <p className="text-[13px] text-muted">Nenhum arquivo anexado a este atendimento.</p>
       ) : (
         <div className="flex flex-col gap-2">
-          <div className="flex flex-wrap gap-1.5 text-[12px]">
+          <div className="flex flex-wrap gap-1.5 text-[13px]">
             {(["todos", ...DOCUMENT_TIPOS] as const).map((t) => {
               const count = t === "todos" ? documentos.length : documentos.filter((d) => d.tipo === t).length;
               if (t !== "todos" && count === 0) return null;
@@ -260,13 +260,13 @@ export function DocumentosPanel({
                     >
                       {ICON[doc.tipo]} {doc.nome}
                     </a>
-                    {doc.descricao && <p className="mt-0.5 whitespace-pre-line text-[12.5px]">{doc.descricao}</p>}
-                    <p className="mt-0.5 text-[11.5px] text-muted">
+                    {doc.descricao && <p className="mt-0.5 whitespace-pre-line text-[13px]">{doc.descricao}</p>}
+                    <p className="mt-0.5 text-[13px] text-muted">
                       {DOCUMENT_TIPO_LABEL[doc.tipo]} · {formatBytes(doc.size)} · {doc.enviadoPor} ·{" "}
                       {new Date(doc.enviadoEm).toLocaleString("pt-BR")}
                     </p>
                   </div>
-                  <div className="flex shrink-0 gap-2 text-[12px]">
+                  <div className="flex shrink-0 gap-2 text-[13px]">
                     <a href={`${base}/${doc.id}?baixar`} className="rounded-lg border border-border px-3 py-1.5 hover:border-primary">
                       Baixar
                     </a>

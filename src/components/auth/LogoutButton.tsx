@@ -4,7 +4,10 @@ import { useRouter } from "next/navigation";
 import { signOut } from "firebase/auth";
 import { auth } from "@/lib/firebase/client";
 
-export function LogoutButton() {
+const DEFAULT_CLASS =
+  "rounded-lg border border-white/20 px-3 py-1.5 text-[12.5px] font-medium text-white/90 transition hover:bg-white/10";
+
+export function LogoutButton({ className = DEFAULT_CLASS }: { className?: string }) {
   const router = useRouter();
 
   async function handleLogout() {
@@ -16,8 +19,9 @@ export function LogoutButton() {
 
   return (
     <button
+      type="button"
       onClick={handleLogout}
-      className="rounded-lg border border-white/20 px-3 py-1.5 text-[12.5px] font-medium text-white/90 transition hover:bg-white/10"
+      className={className}
     >
       Sair
     </button>

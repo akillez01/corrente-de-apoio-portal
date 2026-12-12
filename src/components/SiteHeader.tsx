@@ -54,7 +54,7 @@ export function SiteHeader({ locale, copy }: { locale: Locale; copy: PublicPageC
   }, [menuOpen]);
 
   return (
-    <header ref={headerRef} className="site-header-green sticky top-0 z-40 border-b border-white/10 text-white shadow-[0_8px_24px_rgba(15,45,35,.12)]">
+    <header ref={headerRef} className="site-header-green sticky top-0 z-40 text-white">
       <div className="mx-auto flex max-w-[1320px] items-center justify-between gap-2 px-3 py-3 sm:gap-4 sm:px-8">
         <Link href={`/${locale}`} className="flex min-w-0 shrink items-center gap-2 sm:gap-3" aria-label={isEnglish ? "Daime Solidariedade — home" : "Daime Solidariedade — início"}>
           <Image
@@ -68,7 +68,7 @@ export function SiteHeader({ locale, copy }: { locale: Locale; copy: PublicPageC
             <strong className="block truncate font-serif text-[clamp(12px,3.6vw,14px)] font-semibold tracking-tight sm:text-lg">
               {copy.siteName}
             </strong>
-            <small className="mt-0.5 hidden truncate text-[10px] text-white/70 sm:block sm:text-[11px]">
+            <small className="mt-0.5 hidden truncate text-[13px] text-white/75 sm:block">
               {copy.siteTagline}
             </small>
           </span>
@@ -113,7 +113,7 @@ export function SiteHeader({ locale, copy }: { locale: Locale; copy: PublicPageC
         id="site-navigation"
         aria-hidden={!menuOpen}
         inert={!menuOpen}
-        className={`site-header-green grid border-t border-white/10 transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none ${
+        className={`site-header-green grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none ${
           menuOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
         }`}
         onKeyDown={(event) => {

@@ -43,7 +43,7 @@ export default async function VoluntariosEquipePage({
       </p>
 
       <form className="mb-5 flex flex-wrap items-end gap-2.5 rounded-2xl border border-border bg-white p-4">
-        <label className="text-[12px] font-semibold text-muted">
+        <label className="text-[13px] font-semibold text-muted">
           Área
           <select name="area" defaultValue={area} className={`${SELECT} mt-1 block`}>
             <option value="">Todas</option>
@@ -54,7 +54,7 @@ export default async function VoluntariosEquipePage({
             ))}
           </select>
         </label>
-        <label className="text-[12px] font-semibold text-muted">
+        <label className="text-[13px] font-semibold text-muted">
           Pode oferecer
           <select name="oferta" defaultValue={oferta} className={`${SELECT} mt-1 block`}>
             <option value="">Tudo</option>
@@ -65,7 +65,7 @@ export default async function VoluntariosEquipePage({
             ))}
           </select>
         </label>
-        <label className="text-[12px] font-semibold text-muted">
+        <label className="text-[13px] font-semibold text-muted">
           Cidade
           <select name="cidade" defaultValue={cidade} className={`${SELECT} mt-1 block`}>
             <option value="">Todas</option>
@@ -76,7 +76,7 @@ export default async function VoluntariosEquipePage({
             ))}
           </select>
         </label>
-        <label className="text-[12px] font-semibold text-muted">
+        <label className="text-[13px] font-semibold text-muted">
           Modalidade
           <select name="modalidade" defaultValue={modalidade} className={`${SELECT} mt-1 block`}>
             <option value="">Todas</option>
@@ -87,7 +87,7 @@ export default async function VoluntariosEquipePage({
             ))}
           </select>
         </label>
-        <label className="min-w-[200px] flex-1 text-[12px] font-semibold text-muted">
+        <label className="min-w-[200px] flex-1 text-[13px] font-semibold text-muted">
           Buscar
           <input name="q" defaultValue={q} placeholder="Nome, cidade, profissão, habilidade…" className={`${SELECT} mt-1 block w-full`} />
         </label>
@@ -114,18 +114,18 @@ export default async function VoluntariosEquipePage({
                   {v.modalidade ? ` · ${v.modalidade}` : ""}
                 </p>
               </div>
-              <span className="text-[11px] text-muted">
+              <span className="text-[13px] text-muted">
                 desde {v.criadoEm ? new Date(v.criadoEm).toLocaleDateString("pt-BR") : "—"}
               </span>
             </div>
             <div className="mt-2 flex flex-wrap gap-1.5">
               {v.areasAtuacao.map((value) => (
-                <span key={value} className="rounded-full bg-[#E3EEFB] px-2 py-0.5 text-[11.5px] text-[#2B5AA0]">
+                <span key={value} className="rounded-full bg-[#E3EEFB] px-2 py-0.5 text-[13px] text-[#2B5AA0]">
                   {AREA_LABELS[value]?.pt ?? value}
                 </span>
               ))}
               {v.ofertas.map((value) => (
-                <span key={value} className="rounded-full bg-bg px-2 py-0.5 text-[11.5px]">
+                <span key={value} className="rounded-full bg-bg px-2 py-0.5 text-[13px]">
                   {value}
                 </span>
               ))}
@@ -136,7 +136,7 @@ export default async function VoluntariosEquipePage({
             <p className="mt-1 text-muted">{v.habilidades}</p>
             {v.detalhesOferta && <p className="mt-1 text-muted">{v.detalhesOferta}</p>}
             {v.disponibilidade && <p className="mt-1 text-xs text-muted">Disponibilidade: {v.disponibilidade}</p>}
-            <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 border-t border-border pt-3 text-[12.5px]">
+            <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 border-t border-border pt-3 text-[13px]">
               <a href={`mailto:${v.email}`} className="text-primary underline">{v.email}</a>
               <span>
                 {v.telefone}

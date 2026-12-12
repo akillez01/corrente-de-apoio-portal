@@ -13,7 +13,7 @@ const LANDING_BY_ROLE: Record<Role, string> = {
   assistente_social: "/servico-social",
   financeiro: "/financeiro",
   editor_conteudo: "/admin/conteudo",
-  admin: "/admin/usuarios",
+  admin: "/admin",
   requerente: "/meus-pedidos",
 };
 

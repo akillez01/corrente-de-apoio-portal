@@ -202,7 +202,7 @@ export function AssistenteVirtualWidget() {
         onClick={() => setOpen((value) => !value)}
         aria-label={open ? "Fechar assistente" : "Abrir assistente de ajuda"}
         aria-expanded={open}
-        className="ml-auto flex rounded-full bg-[#C8831F] px-5 py-3 text-sm font-semibold text-white shadow-[0_10px_24px_rgba(200,131,31,.42)] transition hover:bg-[#AD721A] max-sm:h-12 max-sm:w-12 max-sm:justify-center max-sm:px-0 max-sm:py-0"
+        className="ml-auto flex rounded-full bg-[#985C12] px-5 py-3 text-sm font-semibold text-white shadow-[0_10px_24px_rgba(152,92,18,.35)] transition hover:bg-[#7C4B0E] max-sm:h-12 max-sm:w-12 max-sm:justify-center max-sm:px-0 max-sm:py-0"
       >
         <span className="sm:hidden" aria-hidden="true">{open ? "×" : "?"}</span>
         <span className="hidden sm:inline">{open ? "Fechar assistente" : "Precisa de ajuda?"}</span>

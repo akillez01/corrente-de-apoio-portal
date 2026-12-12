@@ -48,3 +48,4 @@ firebase-service-account.json
 *.tsbuildinfo
 next-env.d.ts
 .env*
+.taste-skill/

@@ -6,7 +6,7 @@ import type { Page, SearchParams } from "@/lib/panels/filters";
 
 export const FILTER_INPUT =
   "mt-1 block w-full rounded-lg border border-border bg-white px-3 py-2 text-[13px] text-ink outline-none focus:border-primary";
-export const FILTER_LABEL = "text-[12px] font-semibold text-muted";
+export const FILTER_LABEL = "text-[13px] font-semibold text-muted";
 
 export function FilterForm({
   action,
@@ -75,7 +75,7 @@ function hrefFor(action: string, params: SearchParams, page: number) {
 
 export function ResultSummary<T>({ page, totalAll, noun }: { page: Page<T>; totalAll: number; noun: string }) {
   return (
-    <p className="mb-3 text-[12.5px] text-muted">
+    <p className="mb-3 text-[13px] text-muted">
       {page.total === totalAll
         ? `${page.total} ${noun}`
         : `${page.total} de ${totalAll} ${noun} com os filtros aplicados`}

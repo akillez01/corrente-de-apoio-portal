@@ -41,12 +41,12 @@ export function DeleteUserButton({
   if (confirming) {
     return (
       <div className="flex items-center gap-1.5">
-        <span className="text-[11px] text-muted">Excluir {nome}?</span>
+        <span className="text-[13px] text-muted">Excluir {nome}?</span>
         <button
           type="button"
           onClick={handleDelete}
           disabled={loading}
-          className="rounded-lg bg-urgent px-2 py-1 text-[11px] font-semibold text-white disabled:opacity-60"
+          className="rounded-lg bg-urgent px-2 py-1 text-[13px] font-semibold text-white disabled:opacity-60"
         >
           {loading ? "Excluindo..." : "Confirmar"}
         </button>
@@ -54,7 +54,7 @@ export function DeleteUserButton({
           type="button"
           onClick={() => setConfirming(false)}
           disabled={loading}
-          className="rounded-lg border border-border px-2 py-1 text-[11px] text-muted"
+          className="rounded-lg border border-border px-2 py-1 text-[13px] text-muted"
         >
           Cancelar
         </button>
@@ -67,11 +67,11 @@ export function DeleteUserButton({
       <button
         type="button"
         onClick={() => setConfirming(true)}
-        className="rounded-lg border border-urgent/40 px-2.5 py-1.5 text-[12px] font-semibold text-urgent hover:bg-urgent/10"
+        className="rounded-lg border border-urgent/40 px-2.5 py-1.5 text-[13px] font-semibold text-urgent hover:bg-urgent/10"
       >
         Excluir
       </button>
-      {error && <p className="mt-1 text-[11px] text-urgent">{error}</p>}
+      {error && <p className="mt-1 text-[13px] text-urgent">{error}</p>}
     </div>
   );
 }

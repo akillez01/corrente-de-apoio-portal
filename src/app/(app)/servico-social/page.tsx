@@ -179,13 +179,13 @@ export default async function ServicoSocialPage({ searchParams }: { searchParams
                   <div className="font-semibold">
                     {request.identificacao?.nomeSocial || request.requerenteNome}
                     {request.encaminhamentoCampanha && (
-                      <span className="ml-2 rounded-full bg-[#E3EEFB] px-2 py-0.5 text-[11px] font-semibold text-[#2B5AA0]">
+                      <span className="ml-2 rounded-full bg-[#E3EEFB] px-2 py-0.5 text-[13px] font-semibold text-[#2B5AA0]">
                         campanha
                       </span>
                     )}
                     <PrioridadeBadge request={request} />
                     {request.status === "arquivado" && (
-                      <span className="ml-2 rounded-full bg-[#F0F0F0] px-2 py-0.5 text-[11px] font-semibold text-[#777777]">
+                      <span className="ml-2 rounded-full bg-[#F0F0F0] px-2 py-0.5 text-[13px] font-semibold text-[#777777]">
                         cancelado pela pessoa
                       </span>
                     )}
@@ -197,12 +197,12 @@ export default async function ServicoSocialPage({ searchParams }: { searchParams
                   </div>
                 </div>
                 <div className="flex flex-col items-end gap-1">
-                  <span className={`rounded-full px-2.5 py-1 text-[11.5px] font-semibold ${CASE_LABEL[status].className}`}>
+                  <span className={`rounded-full px-2.5 py-1 text-[13px] font-semibold ${CASE_LABEL[status].className}`}>
                     {CASE_LABEL[status].label}
                   </span>
                   {status === "encerrado" && (
                     <span
-                      className={`text-[11.5px] font-semibold ${
+                      className={`text-[13px] font-semibold ${
                         RESULTADOS_POSITIVOS.includes(cases.get(request.id)?.resultado as never)
                           ? "text-primary"
                           : "text-muted"

@@ -112,7 +112,7 @@ export function CampanhaPanel({
             )}
           </div>
           {referral && (
-            <p className="text-[12px] text-muted">
+            <p className="text-[13px] text-muted">
               Encaminhado por {referral.por} em {new Date(referral.em).toLocaleString("pt-BR")}: {referral.justificativa}
             </p>
           )}
@@ -124,7 +124,7 @@ export function CampanhaPanel({
             título, meta e texto público; depois o admin publica, e a campanha aparece em Doar.
             Nenhum dado do prontuário é enviado — só a justificativa abaixo.
           </p>
-          <label className="block text-[11.5px] font-semibold uppercase tracking-wider text-muted">
+          <label className="block text-[13px] font-semibold text-muted">
             Justificativa para a curadoria
             <textarea
               required

@@ -1,48 +1,19 @@
 import type { Locale } from "@/lib/i18n/config";
 import Image from "next/image";
 import Link from "next/link";
+import { DoctrineSymbols } from "@/components/home/DoctrineSymbols";
+import { HomeMotion } from "@/components/home/HomeMotion";
+import { StarSeal } from "@/components/home/StarSeal";
+import { IMAGE_CREDITS, getDoctrineSymbols } from "@/lib/content/doutrina";
 import { getPublicPageCopy } from "@/lib/data/content";
 import { getPageCopyDefaults } from "@/lib/types/siteContent";
 
 export const revalidate = 60;
 
-const PATHS = [
-  {
-    href: "preciso-de-ajuda",
-    icon: <path d="M12 20s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 10c0 5.65-7 10-7 10Z" />,
-  },
-  {
-    href: "doar",
-    icon: (
-      <>
-        <rect x="3" y="8" width="18" height="4" rx="1" />
-        <path d="M12 8v13M5 12v9h14v-9M12 8S10.5 3 8 4.5 9 8 12 8Zm0 0s1.5-5 4-3.5S15 8 12 8Z" />
-      </>
-    ),
-  },
-  {
-    href: "voluntariar",
-    icon: (
-      <>
-        <circle cx="9" cy="8" r="3" />
-        <path d="M3 20a6 6 0 0 1 12 0M16 4.5a3 3 0 0 1 0 6M18 14.5a6 6 0 0 1 3 5.5" />
-      </>
-    ),
-  },
-  {
-    href: "projetar",
-    icon: <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3Z" />,
-  },
-  {
-    href: "integrar",
-    icon: (
-      <>
-        <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z" />
-        <circle cx="12" cy="9.5" r="2.5" />
-      </>
-    ),
-  },
-] as const;
+const PATHS = ["preciso-de-ajuda", "doar", "voluntariar", "projetar", "integrar"] as const;
+
+const focusRing =
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A17D3B] focus-visible:ring-offset-2";
 
 export default async function PortalPublicoPage({
   params,
@@ -52,120 +23,209 @@ export default async function PortalPublicoPage({
   const { locale } = await params;
   const l = locale as Locale;
   const t = await getPublicPageCopy("home", l);
-  const heroImageUrl = t.imageUrl || getPageCopyDefaults("home", l).imageUrl;
-  const heroImageAlt = t.imageAlt || getPageCopyDefaults("home", l).imageAlt;
-  const paths = PATHS.map((path, index) => ({
-    ...path,
+  const defaults = getPageCopyDefaults("home", l);
+  const heroImageUrl = t.imageUrl || defaults.imageUrl;
+  const heroImageAlt = t.imageAlt || defaults.imageAlt;
+  const paths = PATHS.map((href, index) => ({
+    href,
     title: t[`path${index + 1}Title`],
     text: t[`path${index + 1}Text`],
   }));
+  const doctrine = getDoctrineSymbols(l);
+  const titleWords = t.title.split(" ");
 
   return (
-    <main className="bg-[#F8F7F1] text-[#193B2F]">
-      <section className={heroImageUrl ? "grid lg:min-h-[clamp(580px,calc(100svh-7rem),760px)] lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)]" : "bg-[#E7EDE4]"}>
+    <main className="bg-[#F2F5F0] text-[#193B2F]">
+      <HomeMotion>
+        {/* Hero: retrato da Madrinha Rita e o selo da estrela */}
+        <section
+          data-hero
+          className={
+            heroImageUrl
+              ? "relative grid lg:min-h-[clamp(600px,calc(100svh-5rem),800px)] lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)]"
+              : "relative"
+          }
+        >
           {heroImageUrl && (
-            <div className="relative min-h-[36svh] overflow-hidden bg-[#EAE6D8] sm:min-h-[42svh] lg:min-h-full">
-              <Image
-                src={heroImageUrl}
-                alt={heroImageAlt}
-                fill
-                priority
-                sizes="(min-width: 1024px) 46vw, 100vw"
-                className="object-cover object-[center_32%]"
-              />
+            <div className="relative">
+              <div className="relative h-[46svh] min-h-[320px] overflow-hidden bg-[#DCE6DD] lg:h-full">
+                <div data-hero-parallax className="absolute inset-x-0 -top-[6%] bottom-[-6%]">
+                  <div data-hero-img className="absolute inset-0">
+                    <div data-hero-breathe className="absolute inset-0">
+                      <Image
+                        src={heroImageUrl}
+                        alt={heroImageAlt}
+                        fill
+                        priority
+                        sizes="(min-width: 1024px) 46vw, 100vw"
+                        className="object-cover object-[center_30%]"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div
+                data-seal
+                className="absolute -bottom-12 right-5 z-10 h-24 w-24 sm:h-28 sm:w-28 lg:bottom-[16%] lg:right-[-66px] lg:h-[132px] lg:w-[132px]"
+              >
+                <div
+                  data-seal-breathe
+                  className="flex h-full w-full items-center justify-center rounded-full bg-[#173A2C] text-[#E3B65A]"
+                >
+                  <StarSeal className="h-[70%] w-[70%]" />
+                </div>
+              </div>
             </div>
           )}
-          <div className={`flex flex-col justify-center px-6 py-10 sm:px-10 sm:py-14 lg:px-[clamp(2rem,5vw,5rem)] lg:py-12 ${heroImageUrl ? "mx-auto w-full max-w-[960px]" : "mx-auto w-full max-w-[1000px]"}`}>
-            <h1 className="max-w-[720px] text-balance font-serif text-[clamp(40px,4.2vw,64px)] font-medium leading-[1.04] tracking-[-.035em]">
-              {t.title}
+
+          <div className="flex flex-col justify-center px-6 pb-14 pt-16 sm:px-10 sm:pt-20 lg:py-16 lg:pl-[clamp(6rem,8vw,8.5rem)] lg:pr-[clamp(2rem,5vw,5rem)]">
+            <h1 className="font-serif text-[clamp(36px,3.9vw,64px)] font-medium leading-[1.02] tracking-[-.035em]">
+              {titleWords.map((word, index) => (
+                <span key={`${word}-${index}`} className="inline-block overflow-hidden pb-[0.08em] align-top">
+                  <span data-hero-word className="inline-block">
+                    {word}
+                    {index < titleWords.length - 1 ? " " : ""}
+                  </span>
+                </span>
+              ))}
             </h1>
-            <div className="mt-6 max-w-[700px]">
-              <p className="text-[17px] leading-7 text-[#465B50] sm:text-lg sm:leading-8">
-                {t.intro1}
-              </p>
+            <div data-hero-fade className="mt-7 max-w-[600px]">
+              <p className="text-lg leading-8 text-[#22392E]">{t.intro1}</p>
               <details className="group mt-3">
-                <summary className="inline-flex cursor-pointer list-none items-center gap-2 py-2 text-sm font-semibold text-[#2A6249] transition hover:text-[#193B2F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A17D3B] [&::-webkit-details-marker]:hidden">
+                <summary
+                  className={`inline-flex cursor-pointer list-none items-center gap-2 rounded-full py-2 text-[15px] font-semibold text-[#2A6249] transition-colors hover:text-[#193B2F] [&::-webkit-details-marker]:hidden ${focusRing}`}
+                >
                   <span>{t.readMore}</span>
-                  <span aria-hidden="true" className="transition-transform group-open:rotate-180">⌄</span>
+                  <span aria-hidden="true" className="transition-transform duration-300 group-open:rotate-180">
+                    ⌄
+                  </span>
                 </summary>
                 <div className="mt-2 space-y-4">
                   {[t.intro2, t.intro3].map((paragraph) => (
-                    <p
-                      key={paragraph}
-                      className="text-[17px] leading-7 text-[#465B50] sm:text-lg sm:leading-8"
-                    >
+                    <p key={paragraph} className="text-lg leading-8 text-[#22392E]">
                       {paragraph}
                     </p>
                   ))}
                 </div>
               </details>
             </div>
-            <div className="mt-5 flex flex-wrap items-center gap-2 sm:mt-6 sm:gap-3">
+            <div data-hero-fade className="mt-8 flex flex-wrap items-center gap-3">
               <Link
                 href={`/${l}/preciso-de-ajuda`}
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#2A6249] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#193B2F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A17D3B] focus-visible:ring-offset-2"
+                data-magnetic
+                data-press
+                className={`inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#2A6249] px-7 py-3.5 text-base font-semibold text-white transition-colors duration-300 hover:bg-[#193B2F] ${focusRing}`}
               >
                 {paths[0].title}
-                <span aria-hidden="true">→</span>
-              </Link>
-              <Link
-                href={`/${l}/voluntariar`}
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-4 py-3 text-sm font-semibold text-[#2A6249] transition hover:bg-[#E9EDE5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A17D3B]"
-              >
-                {paths[2].title}
-                <span aria-hidden="true">→</span>
-              </Link>
-            </div>
-          </div>
-      </section>
-      <section className="bg-white/60 px-5 py-16 sm:px-8 sm:py-20">
-        <div className="mx-auto max-w-[1180px]">
-          <div className="mx-auto max-w-3xl text-center">
-            <p className="text-[11px] font-semibold uppercase tracking-[.2em] text-[#A17D3B]">
-              {t.pathsEyebrow}
-            </p>
-            <h2 className="mt-4 text-balance font-serif text-[clamp(32px,4vw,52px)] font-medium leading-tight tracking-[-.03em]">
-              {t.pathsTitle}
-            </h2>
-          </div>
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5">
-            {paths.map((path) => (
-              <Link
-                key={path.href}
-                href={`/${l}/${path.href}`}
-                className="group flex flex-col rounded-2xl border border-[#E5E5D8] bg-[#F8F7F1] p-6 transition hover:-translate-y-1 hover:border-[#2A6249]/40 hover:shadow-[0_14px_30px_rgba(27,58,45,0.12)]"
-              >
-                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#E2EEE5] text-[#2A6249] transition group-hover:bg-[#2A6249] group-hover:text-white">
-                  <svg aria-hidden="true" viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-                    {path.icon}
-                  </svg>
-                </span>
-                <h3 className="mt-5 font-serif text-xl font-medium leading-snug text-[#193B2F]">
-                  {path.title}
-                </h3>
-                <p className="mt-2 flex-1 text-sm leading-6 text-[#56695D]">{path.text}</p>
-                <span aria-hidden="true" className="mt-4 text-sm font-semibold text-[#2A6249] transition group-hover:translate-x-1">
+                <span data-arrow aria-hidden="true" className="inline-block">
                   →
                 </span>
               </Link>
+              <Link
+                href={`/${l}/voluntariar`}
+                data-magnetic
+                data-press
+                className={`inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#DCE6DD] px-7 py-3.5 text-base font-semibold text-[#193B2F] transition-colors duration-300 hover:bg-[#C9D9CC] ${focusRing}`}
+              >
+                {paths[2].title}
+                <span data-arrow aria-hidden="true" className="inline-block">
+                  →
+                </span>
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* Caminhos na rede: lista em tipografia grande */}
+        <section data-section aria-labelledby="caminhos-titulo" className="px-5 py-24 sm:px-8 lg:py-36">
+          <div className="mx-auto max-w-[1280px]">
+            <div className="flex flex-wrap items-end justify-between gap-6">
+              <h2
+                id="caminhos-titulo"
+                data-rise
+                className="max-w-[760px] text-balance font-serif text-[clamp(36px,4.4vw,64px)] font-medium leading-[1.02] tracking-[-.03em]"
+              >
+                {t.pathsTitle}
+              </h2>
+              <Link
+                href={`/${l}/integrar#o-que-e`}
+                data-rise
+                data-magnetic
+                data-press
+                className={`inline-flex min-h-12 items-center gap-3 rounded-full bg-[#DCE6DD] px-6 py-3 text-base font-semibold text-[#193B2F] transition-colors duration-300 hover:bg-[#C9D9CC] ${focusRing}`}
+              >
+                {t.aboutLinkLabel}
+                <span data-arrow aria-hidden="true" className="inline-block">
+                  →
+                </span>
+              </Link>
+            </div>
+            <ul className="mt-14 grid gap-2">
+              {paths.map((path) => (
+                <li key={path.href} data-rise>
+                  <Link
+                    href={`/${l}/${path.href}`}
+                    data-press
+                    className={`group grid items-center gap-x-10 gap-y-2 rounded-2xl bg-white px-6 py-7 transition-colors duration-300 hover:bg-[#E4EDE6] sm:px-9 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)_auto] ${focusRing}`}
+                  >
+                    <h3 className="font-serif text-[clamp(28px,3vw,42px)] font-medium leading-tight tracking-[-.02em] text-[#193B2F]">
+                      {path.title}
+                    </h3>
+                    <p className="text-lg leading-7 text-[#22392E]">{path.text}</p>
+                    <span
+                      aria-hidden="true"
+                      className="hidden h-12 w-12 items-center justify-center rounded-full bg-[#F2F5F0] text-xl text-[#2A6249] transition-[transform,background-color,color] duration-300 group-hover:translate-x-1.5 group-hover:bg-[#2A6249] group-hover:text-white md:flex"
+                    >
+                      →
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <DoctrineSymbols title={doctrine.title} intro={doctrine.intro} symbols={doctrine.symbols} />
+
+        {/* Fechamento */}
+        <section data-section className="px-5 py-24 sm:px-8 lg:py-32">
+          <div className="mx-auto grid max-w-[1280px] items-center gap-10 md:grid-cols-[auto_minmax(0,1fr)] md:gap-14">
+            <div data-rise className="flex h-28 w-28 items-center justify-center rounded-full bg-[#173A2C] text-[#E3B65A] sm:h-36 sm:w-36">
+              <StarSeal className="h-[68%] w-[68%]" />
+            </div>
+            <div>
+              <p data-rise className="max-w-[860px] text-balance font-serif text-[clamp(24px,2.6vw,36px)] font-medium leading-[1.25] text-[#193B2F]">
+                {t.closing}
+              </p>
+              <div data-rise className="mt-8 flex flex-wrap gap-3">
+                <Link
+                  href={`/${l}/doar`}
+                  data-magnetic
+                  data-press
+                  className={`inline-flex min-h-12 items-center gap-3 rounded-full bg-[#2A6249] px-7 py-3.5 text-base font-semibold text-white transition-colors duration-300 hover:bg-[#193B2F] ${focusRing}`}
+                >
+                  {paths[1].title}
+                  <span data-arrow aria-hidden="true" className="inline-block">
+                    →
+                  </span>
+                </Link>
+              </div>
+            </div>
+          </div>
+          <p className="mx-auto mt-20 max-w-[1280px] text-[13px] leading-6 text-[#4A5F53]">
+            {doctrine.credits}:{" "}
+            {IMAGE_CREDITS.map((credit, index) => (
+              <span key={credit.page}>
+                <a href={credit.page} className="underline-offset-2 hover:underline" rel="noopener noreferrer" target="_blank">
+                  {credit.title}
+                </a>{" "}
+                ({credit.creator}, {credit.licence})
+                {index < IMAGE_CREDITS.length - 1 ? " · " : "."}
+              </span>
             ))}
-          </div>
-          <div className="mt-10 text-center">
-            <Link
-              href={`/${l}/integrar#o-que-e`}
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-[#2A6249]/40 px-6 py-3.5 text-sm font-semibold text-[#2A6249] transition hover:bg-[#EFF4EF]"
-            >
-              {t.aboutLinkLabel}
-              <span aria-hidden="true">→</span>
-            </Link>
-          </div>
-        </div>
-      </section>
-      <section className="mx-auto flex max-w-[1180px] justify-center px-5 py-8 text-center sm:px-8 sm:py-10">
-          <p className="max-w-[800px] font-serif text-xl font-medium leading-8 text-[#2A6249] sm:text-2xl">
-            {t.closing}
           </p>
-      </section>
+        </section>
+      </HomeMotion>
     </main>
   );
 }

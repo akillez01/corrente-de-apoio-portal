@@ -24,7 +24,7 @@ export function StatusChip({ status }: { status: CampaignStatus }) {
   const s = STATUS_STYLE[status];
   return (
     <span
-      className="inline-block rounded-full border px-2.5 py-0.5 text-[11.5px] font-semibold"
+      className="inline-block rounded-full border px-2.5 py-0.5 text-[13px] font-semibold"
       style={{ background: s.bg, color: s.fg, borderColor: s.border }}
     >
       {s.label}

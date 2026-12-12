@@ -103,7 +103,7 @@ const CONTACT_LABELS_EN: Record<string, string> = { "E-mail": "Email", Telefone:
 
 const INPUT =
   "mt-1 w-full rounded-lg border border-border bg-white px-3.5 py-2.5 text-sm text-ink outline-none focus:border-primary";
-const LABEL = "text-[12.5px] font-semibold text-muted";
+const LABEL = "text-[13px] font-semibold text-muted";
 const FIELDSET = "flex flex-col gap-3 rounded-2xl border border-border bg-white p-4 sm:p-5";
 const LEGEND = "px-1 font-serif text-lg font-semibold text-ink";
 
@@ -272,7 +272,7 @@ export function VoluntarioForm({ locale }: { locale: Locale }) {
             name="documento"
             type="file"
             accept=".pdf,.doc,.docx,image/*"
-            className="mt-1 w-full rounded-lg border border-dashed border-border bg-bg px-3.5 py-3 text-[12.5px]"
+            className="mt-1 w-full rounded-lg border border-dashed border-border bg-bg px-3.5 py-3 text-[13px]"
           />
         </label>
       </fieldset>
@@ -290,7 +290,7 @@ export function VoluntarioForm({ locale }: { locale: Locale }) {
         </label>
       </fieldset>
 
-      <label className="flex items-start gap-2.5 rounded-lg border border-border bg-bg p-3.5 text-[12.5px]">
+      <label className="flex items-start gap-2.5 rounded-lg border border-border bg-bg p-3.5 text-[13px]">
         <input name="concordaTermos" type="checkbox" value="sim" required className="mt-0.5" />
         <span>{t.consent}</span>
       </label>

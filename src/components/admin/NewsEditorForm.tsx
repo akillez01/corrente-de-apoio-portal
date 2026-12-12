@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 const INPUT = "mt-1 w-full rounded-lg border border-border bg-white px-3 py-2.5 text-sm outline-none focus:border-primary";
-const LABEL = "block text-[12.5px] font-semibold text-muted";
+const LABEL = "block text-[13px] font-semibold text-muted";
 
 export function NewsEditorForm({ article }: { article: NewsArticle | null }) {
   const router = useRouter();
@@ -125,7 +125,7 @@ export function NewsEditorForm({ article }: { article: NewsArticle | null }) {
         </label>
       </div>
       <fieldset className="rounded-2xl border border-border bg-white p-4">
-        <legend className="px-1 text-[12.5px] font-semibold text-muted">Imagem de capa (opcional)</legend>
+        <legend className="px-1 text-[13px] font-semibold text-muted">Imagem de capa (opcional)</legend>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <label className={LABEL}>
             Enviar imagem
@@ -155,7 +155,7 @@ export function NewsEditorForm({ article }: { article: NewsArticle | null }) {
         )}
       </fieldset>
 
-      <div className="sticky bottom-4 flex flex-wrap items-center gap-3 rounded-2xl border border-border bg-white p-4 shadow-[0_12px_24px_rgba(25,51,39,.08)]">
+      <div className="sticky bottom-4 flex flex-wrap items-center gap-3 rounded-2xl border border-border bg-white p-4">
         <button type="submit" disabled={!!busy} className="rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-60">
           {busy === "save" ? "Salvando…" : "Salvar"}
         </button>

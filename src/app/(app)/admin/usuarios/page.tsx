@@ -84,29 +84,29 @@ export default async function AdminUsuariosPage({ searchParams }: { searchParams
 
   return (
     <div>
-      <h1 className="mb-1 font-serif text-2xl font-semibold">Painel geral do sistema</h1>
+      <h1 className="mb-1 font-serif text-2xl font-semibold">Usuários e números do sistema</h1>
       <p className="mb-5 text-[13px] text-muted">
         Visão consolidada para admin com dados de todas as áreas: requerente, curadoria,
         financeiro e gestão de usuários.
       </p>
 
       <div className="mb-5 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <KpiCard label="Usuarios" value={String(users.length)} hint={`${roles.admin} admin(s)`} />
+        <KpiCard label="Usuários" value={String(users.length)} hint={`${roles.admin} admin(s)`} />
         <KpiCard label="Pedidos" value={String(requests.length)} hint={`${pedidosUrgentes} urgente(s)`} />
         <KpiCard label="Campanhas" value={String(campaigns.length)} hint={`${campaignsPublicadas} publicadas`} />
-        <KpiCard label="Doacoes registradas" value={`R$ ${formatBRL(doacoesTotal)}`} />
+        <KpiCard label="Doações registradas" value={`R$ ${formatBRL(doacoesTotal)}`} />
       </div>
 
       <div className="mb-5 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <KpiCard label="Arrecadado total" value={`R$ ${formatBRL(arrecadadoTotal)}`} />
         <KpiCard label="Repassado total" value={`R$ ${formatBRL(repassadoTotal)}`} />
-        <KpiCard label="Prestacao publicada" value={String(campanhasPrestacao)} />
+        <KpiCard label="Prestação publicada" value={String(campanhasPrestacao)} />
         <KpiCard label="Total de repasses" value={String(transfers.length)} />
       </div>
 
       <div className="mb-5 grid grid-cols-1 gap-3 lg:grid-cols-2">
         <div className="rounded-2xl border border-border bg-white p-4">
-          <h2 className="mb-3 font-serif text-lg font-semibold">Usuarios por papel</h2>
+          <h2 className="mb-3 font-serif text-lg font-semibold">Usuários por papel</h2>
           <div className="grid grid-cols-2 gap-2 text-[13px]">
             <div className="rounded-lg border border-border bg-bg p-3">Requerente: {roles.requerente}</div>
             <div className="rounded-lg border border-border bg-bg p-3">Curadoria: {roles.curador}</div>
@@ -124,7 +124,7 @@ export default async function AdminUsuariosPage({ searchParams }: { searchParams
               Submetido: {requestStatus.submetido ?? 0}
             </div>
             <div className="rounded-lg border border-border bg-bg p-3">
-              Em analise: {requestStatus.em_analise ?? 0}
+              Em análise: {requestStatus.em_analise ?? 0}
             </div>
             <div className="rounded-lg border border-border bg-bg p-3">
               Em alinhamento: {requestStatus.em_alinhamento ?? 0}
@@ -144,7 +144,7 @@ export default async function AdminUsuariosPage({ searchParams }: { searchParams
 
       <div className="mb-5 grid grid-cols-1 gap-3 lg:grid-cols-2">
         <div className="rounded-2xl border border-border bg-white p-4">
-          <h2 className="mb-3 font-serif text-lg font-semibold">Ultimos pedidos enviados</h2>
+          <h2 className="mb-3 font-serif text-lg font-semibold">Últimos pedidos enviados</h2>
           {latestRequests.length === 0 ? (
             <p className="text-[13px] text-muted">Nenhum pedido registrado.</p>
           ) : (
@@ -162,7 +162,7 @@ export default async function AdminUsuariosPage({ searchParams }: { searchParams
         </div>
 
         <div className="rounded-2xl border border-border bg-white p-4">
-          <h2 className="mb-3 font-serif text-lg font-semibold">Top campanhas por arrecadacao</h2>
+          <h2 className="mb-3 font-serif text-lg font-semibold">Campanhas que mais arrecadaram</h2>
           {topCampaigns.length === 0 ? (
             <p className="text-[13px] text-muted">Nenhuma campanha registrada.</p>
           ) : (
@@ -180,7 +180,7 @@ export default async function AdminUsuariosPage({ searchParams }: { searchParams
         </div>
       </div>
 
-      <h2 className="mb-1 font-serif text-2xl font-semibold">Usuarios e papeis</h2>
+      <h2 className="mb-1 font-serif text-2xl font-semibold">Usuários e papéis</h2>
       <p className="mb-5 text-[13px] text-muted">
         Trocar o papel atualiza os custom claims no Firebase Auth e o registro em{" "}
         <code>users</code>. A mudança vale a partir do próximo login (ou renovação de
@@ -213,11 +213,11 @@ export default async function AdminUsuariosPage({ searchParams }: { searchParams
 
       <div className="overflow-x-auto rounded-2xl border border-border bg-white">
         <div className="min-w-[760px]">
-        <div className="grid grid-cols-[2fr_1.4fr_1.2fr_auto] gap-3 bg-bg px-4.5 py-3 text-[11px] font-semibold uppercase tracking-wider text-muted">
+        <div className="grid grid-cols-[2fr_1.4fr_1.2fr_auto] gap-3 bg-bg px-4.5 py-3 text-[13px] font-semibold text-muted">
           <span>Nome</span>
           <span>E-mail</span>
           <span>Papel</span>
-          <span>Acoes</span>
+          <span>Ações</span>
         </div>
         {usersPage.items.map((u) => (
           <div
@@ -225,7 +225,7 @@ export default async function AdminUsuariosPage({ searchParams }: { searchParams
             className="grid grid-cols-[2fr_1.4fr_1.2fr_auto] items-center gap-3 border-b border-border px-4.5 py-3 text-[13.5px] last:border-b-0"
           >
             <span className="font-semibold">{u.nome}</span>
-            <span className="font-mono text-[12px] text-muted">{u.email}</span>
+            <span className="tabular-nums text-[13px] text-muted">{u.email}</span>
             <RoleSelect uid={u.uid} role={u.role} disabled={u.uid === user.uid} />
             <div className="flex flex-wrap items-center gap-2">
               <ResetPasswordButton uid={u.uid} nome={u.nome} disabled={u.uid === user.uid} />

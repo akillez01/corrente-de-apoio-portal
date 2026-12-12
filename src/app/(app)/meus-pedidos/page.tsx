@@ -101,7 +101,7 @@ export default async function MeusPedidosPage({
                 <FriendlyStatusChip label={status.label} tone={status.tone} />
               </div>
               {lastTeamMessage && (
-                <p className="mt-3 line-clamp-2 rounded-lg bg-bg p-3 text-[12.5px]">
+                <p className="mt-3 line-clamp-2 rounded-lg bg-bg p-3 text-[13px]">
                   <span className="font-semibold">Última mensagem da equipe:</span> {lastTeamMessage.texto}
                 </p>
               )}

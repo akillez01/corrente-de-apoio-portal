@@ -210,7 +210,7 @@ export function ContentEditorForm({
       <fieldset className="mb-5 rounded-2xl border border-border bg-white p-4 sm:p-5">
         <legend className="px-1 font-serif text-lg font-semibold text-ink">Imagem da página</legend>
         <div className="grid gap-4 sm:grid-cols-2">
-          <label className="block text-[12.5px] font-semibold text-muted">
+          <label className="block text-[13px] font-semibold text-muted">
             Enviar imagem
             <input
               type="file"
@@ -223,7 +223,7 @@ export function ContentEditorForm({
               className="mt-1 block w-full rounded-lg border border-border bg-white px-3 py-2.5 text-sm"
             />
           </label>
-          <label className="block text-[12.5px] font-semibold text-muted">
+          <label className="block text-[13px] font-semibold text-muted">
             Descrição acessível
             <input
               value={content.imageAlt ?? ""}
@@ -254,7 +254,7 @@ export function ContentEditorForm({
       </fieldset>
 
       {textFields.map(([key, value]) => (
-        <label key={key} className="mb-4 block text-[12.5px] font-semibold text-muted">
+        <label key={key} className="mb-4 block text-[13px] font-semibold text-muted">
           {fieldLabel(key)}
           <textarea
             value={value}
@@ -266,7 +266,7 @@ export function ContentEditorForm({
         </label>
       ))}
 
-      <div className="sticky bottom-4 flex flex-wrap items-center gap-3 rounded-2xl border border-border bg-white p-4 shadow-[0_12px_24px_rgba(25,51,39,.08)]">
+      <div className="sticky bottom-4 flex flex-wrap items-center gap-3 rounded-2xl border border-border bg-white p-4">
         <button
           type="submit"
           disabled={saving || uploading}

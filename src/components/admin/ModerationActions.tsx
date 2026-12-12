@@ -55,12 +55,12 @@ export function ModerationActions({
           type="button"
           disabled={busy}
           onClick={() => run(action)}
-          className={`rounded-[10px] px-3.5 py-2 text-[12.5px] font-semibold disabled:opacity-60 ${className}`}
+          className={`rounded-[10px] px-3.5 py-2 text-[13px] font-semibold disabled:opacity-60 ${className}`}
         >
           {label}
         </button>
       ))}
-      {error && <span role="alert" className="text-[12.5px] text-urgent">{error}</span>}
+      {error && <span role="alert" className="text-[13px] text-urgent">{error}</span>}
     </div>
   );
 }

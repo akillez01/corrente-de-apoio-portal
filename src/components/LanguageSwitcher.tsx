@@ -11,7 +11,7 @@ export function LanguageSwitcher({ locale }: { locale: string }) {
   const rest = pathname.split("/").slice(2).join("/");
 
   return (
-    <div className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide">
+    <div className="flex items-center gap-1 text-[13px] font-semibold uppercase">
       {locales.map((l, index) => (
         <span key={l} className="flex items-center gap-1">
           {index > 0 && <span className="opacity-40">/</span>}

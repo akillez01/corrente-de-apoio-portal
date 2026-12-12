@@ -83,7 +83,7 @@ export default async function ServicoSocialCasoPage({ params }: { params: Promis
       </p>
 
       {request.status === "arquivado" && (
-        <p className="mb-[18px] rounded-xl border border-border bg-[#F0F0F0] p-3.5 text-[12.5px] text-[#555555]">
+        <p className="mb-[18px] rounded-xl border border-border bg-[#F0F0F0] p-3.5 text-[13px] text-[#555555]">
           A pessoa cancelou este pedido. Veja o motivo nas mensagens.
         </p>
       )}
@@ -95,7 +95,7 @@ export default async function ServicoSocialCasoPage({ params }: { params: Promis
             {RESULTADO_LABEL[socialCase.encerramento.resultado as ResultadoEncerramento] ?? "resultado não informado"}
           </h2>
           <p className="mt-1 whitespace-pre-line">{socialCase.encerramento.texto}</p>
-          <p className="mt-1 text-[11.5px] opacity-80">
+          <p className="mt-1 text-[13px] opacity-80">
             {socialCase.encerramento.autor} · {new Date(socialCase.encerramento.data).toLocaleString("pt-BR")}
             {" "}· veja abaixo a ficha e toda a evolução do caso.
           </p>
@@ -103,7 +103,7 @@ export default async function ServicoSocialCasoPage({ params }: { params: Promis
       )}
 
       {request.anexosNaoSalvos && request.anexosNaoSalvos.length > 0 && (
-        <p className="mb-[18px] rounded-xl border border-[#EBD9A8] bg-[#FDF3DC] p-3.5 text-[12.5px] text-[#8A6414]">
+        <p className="mb-[18px] rounded-xl border border-[#EBD9A8] bg-[#FDF3DC] p-3.5 text-[13px] text-[#8A6414]">
           A pessoa tentou enviar anexos que não puderam ser salvos ({request.anexosNaoSalvos.join(", ")}).
           Peça os arquivos novamente no atendimento.
         </p>

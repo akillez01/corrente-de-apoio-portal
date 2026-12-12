@@ -69,8 +69,8 @@ function periodStart(period: Period): Date | null {
 
 function periodLabel(period: Period) {
   if (period === "1d") return "Hoje (24h)";
-  if (period === "7d") return "Ultimos 7 dias";
-  if (period === "30d") return "Ultimos 30 dias";
+  if (period === "7d") return "Últimos 7 dias";
+  if (period === "30d") return "Últimos 30 dias";
   return "Todo periodo";
 }
 
@@ -197,8 +197,8 @@ export default async function AdminAtendimentosAssistentePage({
               href={item.value === "all" ? "/admin/atendimentos" : `/admin/atendimentos?period=${item.value}`}
               className={
                 period === item.value
-                  ? "rounded-lg bg-primary px-3 py-1.5 text-[12px] font-semibold text-white"
-                  : "rounded-lg border border-border bg-bg px-3 py-1.5 text-[12px] font-semibold text-ink"
+                  ? "rounded-lg bg-primary px-3 py-1.5 text-[13px] font-semibold text-white"
+                  : "rounded-lg border border-border bg-bg px-3 py-1.5 text-[13px] font-semibold text-ink"
               }
             >
               {item.label}
@@ -207,14 +207,14 @@ export default async function AdminAtendimentosAssistentePage({
         </div>
 
         <div className="flex items-center gap-3">
-          <span className="text-[12px] text-muted">Escopo: {periodLabel(period)}</span>
+          <span className="text-[13px] text-muted">Escopo: {periodLabel(period)}</span>
           <a
             href={
               period === "all"
                 ? "/api/admin/atendimentos/export"
                 : `/api/admin/atendimentos/export?period=${period}`
             }
-            className="rounded-lg border border-[#2A5D48]/25 bg-[#F3F8F5] px-3 py-1.5 text-[12px] font-semibold text-[#1E4B39] transition hover:border-[#2A5D48]"
+            className="rounded-lg border border-[#2A5D48]/25 bg-[#F3F8F5] px-3 py-1.5 text-[13px] font-semibold text-[#1E4B39] transition hover:border-[#2A5D48]"
           >
             Exportar CSV
           </a>
@@ -234,7 +234,7 @@ export default async function AdminAtendimentosAssistentePage({
           <p className="text-[13px] text-muted">Ainda nao ha interacoes registradas.</p>
         ) : (
           <div className="overflow-hidden rounded-xl border border-border">
-            <div className="grid grid-cols-[1.2fr_.7fr_.7fr_.6fr] gap-2 bg-bg px-4 py-2 text-[11px] font-semibold uppercase tracking-wider text-muted">
+            <div className="grid grid-cols-[1.2fr_.7fr_.7fr_.6fr] gap-2 bg-bg px-4 py-2 text-[13px] font-semibold text-muted">
               <span>Intencao</span>
               <span>Mensagens</span>
               <span>Cliques</span>
@@ -265,7 +265,7 @@ export default async function AdminAtendimentosAssistentePage({
               {unclearMessages.slice(0, 12).map((item) => (
                 <div key={item.id} className="rounded-lg border border-border bg-bg p-3 text-[13px]">
                   <div className="font-medium">{item.message || "(sem texto)"}</div>
-                  <div className="mt-1 text-[11.5px] text-muted">
+                  <div className="mt-1 text-[13px] text-muted">
                     {(item.createdAt && new Date(item.createdAt).toLocaleString("pt-BR")) || "sem data"}
                   </div>
                 </div>
@@ -282,7 +282,7 @@ export default async function AdminAtendimentosAssistentePage({
             ))}
           </ul>
 
-          <div className="mt-4 rounded-lg border border-[#E8D7B2] bg-[#FFF7E7] p-3 text-[12.5px] text-[#6A5525]">
+          <div className="mt-4 rounded-lg border border-[#E8D7B2] bg-[#FFF7E7] p-3 text-[13px] text-[#6A5525]">
             Topicos pouco compreendidos: {topUnclearTopics.length ? topUnclearTopics.join(", ") : "nenhum identificado"}.
           </div>
         </div>

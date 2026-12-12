@@ -19,7 +19,7 @@ type FieldKey = (typeof FIELDS)[number][0];
 
 const TEXTAREA =
   "mt-1 min-h-[90px] w-full resize-y rounded-xl border border-border bg-white p-3 text-[13.5px] text-ink outline-none focus:border-primary";
-const LABEL = "block text-[11.5px] font-semibold uppercase tracking-wider text-muted";
+const LABEL = "block text-[13px] font-semibold text-muted";
 
 function formatDateTime(value: string) {
   return new Date(value).toLocaleString("pt-BR");
@@ -91,7 +91,7 @@ export function ProntuarioForm({
         <div className="flex flex-wrap items-end justify-between gap-3">
           <h2 className="font-serif text-xl font-semibold">Ficha de atendimento</h2>
           {socialCase && (
-            <div className="text-right text-[12px] text-muted">
+            <div className="text-right text-[13px] text-muted">
               Profissional responsável: <b className="text-ink">{socialCase.profissionalResponsavel}</b>
               <button
                 type="button"
@@ -141,7 +141,7 @@ export function ProntuarioForm({
         <section className="flex flex-col gap-3 rounded-2xl border border-border bg-white p-4 sm:p-5">
           <div>
             <h2 className="font-serif text-xl font-semibold">Evolução (acompanhamento)</h2>
-            <p className="mt-1 text-[12.5px] text-muted">
+            <p className="mt-1 text-[13px] text-muted">
               Registros do acompanhamento ao longo do tempo: contatos, visitas, encaminhamentos feitos.
             </p>
           </div>
@@ -151,7 +151,7 @@ export function ProntuarioForm({
             <ol className="flex flex-col gap-2">
               {socialCase.evolucoes.map((entry, index) => (
                 <li key={index} className="rounded-lg border border-border bg-bg p-3 text-[13px]">
-                  <div className="text-[11.5px] text-muted">
+                  <div className="text-[13px] text-muted">
                     {formatDateTime(entry.data)} · {entry.autor}
                   </div>
                   <p className="mt-1 whitespace-pre-line">{entry.texto}</p>
@@ -187,7 +187,7 @@ export function ProntuarioForm({
         <section className="flex flex-col gap-3 rounded-2xl border border-border bg-white p-4 sm:p-5">
           <div>
             <h2 className="font-serif text-xl font-semibold">Encerramento (desfecho do caso)</h2>
-            <p className="mt-1 text-[12.5px] text-muted">
+            <p className="mt-1 text-[13px] text-muted">
               Diferente da evolução: aqui fica o resultado final — se a demanda foi atendida ou não e
               como o caso terminou. Use só quando o acompanhamento acabar.
             </p>
@@ -195,7 +195,7 @@ export function ProntuarioForm({
           {encerrado && socialCase.encerramento ? (
             <>
               <div className="rounded-lg border border-border bg-bg p-3 text-[13px]">
-                <div className="text-[11.5px] text-muted">
+                <div className="text-[13px] text-muted">
                   Encerrado em {formatDateTime(socialCase.encerramento.data)} · {socialCase.encerramento.autor}
                 </div>
                 <p className="mt-1 font-semibold">

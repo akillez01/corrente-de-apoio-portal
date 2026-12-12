@@ -43,8 +43,8 @@ export default async function ModeracaoPage({
             href={`/admin/moderacao?status=${value}`}
             className={
               value === status
-                ? "rounded-lg bg-primary px-3 py-1.5 text-[12.5px] font-semibold text-white"
-                : "rounded-lg border border-border px-3 py-1.5 text-[12.5px] font-semibold text-muted hover:bg-bg"
+                ? "rounded-lg bg-primary px-3 py-1.5 text-[13px] font-semibold text-white"
+                : "rounded-lg border border-border px-3 py-1.5 text-[13px] font-semibold text-muted hover:bg-bg"
             }
           >
             {label}
