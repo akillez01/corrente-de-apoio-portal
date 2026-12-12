@@ -171,6 +171,40 @@ Atualizado em 2026-10-22.
   de produção, a conta precisa existir no Firebase Auth e ter uma credencial válida; o usuário
   local `admin@corrente.dev` / `senha123` só existe no emulador e não funciona em produção.
 
+## Registro de produção — 2026-12-12
+
+- Commit `5d434ba` (mapa das igrejas, Pix sandbox, App Check opcional, headers de segurança)
+  publicado por push na `main`.
+- Deploy Production: `https://corrente-de-apoio-portal-a1r5d97dv-achilles-projects-1c25cc7a.vercel.app`
+  — estado **Ready**. Aliases: `www.daimesolidariedade.org`, `daimesolidariedade.org` e
+  `corrente-de-apoio-portal.vercel.app`.
+- Antes do push: `tsc --noEmit`, `npm run lint` e `npm run build` aprovados localmente.
+  `test:firestore-rules` não foi executado (precisa do emulador); `firestore.rules` não mudou.
+- Smoke tests em produção:
+  - `/pt`, `/en`, `/login`, `/pt/integrar`, `/pt/projetar`, `/pt/doar`, `/robots.txt`,
+    `/sitemap.xml` → `200`.
+  - `/admin/conteudo` e `/servico-social` sem sessão → `307` para `/login`.
+  - `PUT /api/admin/conteudo` sem autenticação → `403`.
+  - `https://daimesolidariedade.org/pt` → `308` para `https://www.daimesolidariedade.org/pt`.
+  - Headers presentes: `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`,
+    `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`.
+  - `POST /api/payments/mercadopago` com corpo vazio → `400` (validação). Em produção a rota
+    recusa o pagamento antes de chamar o Mercado Pago (`NODE_ENV=production`).
+- **App Check ativo em produção** (reCAPTCHA Enterprise). As variáveis
+  `FIREBASE_APPCHECK_ENFORCE`, `NEXT_PUBLIC_FIREBASE_APPCHECK_ENFORCE`,
+  `NEXT_PUBLIC_FIREBASE_APPCHECK_PROVIDER` e `NEXT_PUBLIC_FIREBASE_APPCHECK_SITE_KEY` estão em
+  Production (criadas em 2026-12-11).
+  - `POST` sem token em `/api/auth/session`, `/api/pedidos`, `/api/voluntarios` e `/api/pontos`
+    → `401` "Validação de segurança inválida." (esperado).
+  - Navegador headless em `/login`: `exchangeRecaptchaEnterpriseToken` → `200` (token obtido).
+  - O bundle publicado envia `X-Firebase-AppCheck` em login, acolhimento, voluntariado e pontos.
+  - Se login ou formulários passarem a falhar com `401`, conferir no Firebase Console → App
+    Check o app Web e o domínio `www.daimesolidariedade.org` na chave reCAPTCHA Enterprise.
+    Para desligar sem novo código: `FIREBASE_APPCHECK_ENFORCE` e
+    `NEXT_PUBLIC_FIREBASE_APPCHECK_ENFORCE` diferentes de `true` e novo deploy.
+- Pendente: login real e envio real de formulário com App Check, teste autenticado das telas
+  internas e teste manual do mapa e do cadastro de pontos com localização.
+
 ## Deploy futuro
 
 ```bash
