@@ -205,6 +205,27 @@ Atualizado em 2026-10-22.
 - Pendente: login real e envio real de formulário com App Check, teste autenticado das telas
   internas e teste manual do mapa e do cadastro de pontos com localização.
 
+## Registro de produção — 2026-12-12 (redesign)
+
+- Commit `5677299`: redesign da página inicial e do painel da equipe (detalhes no commit e em
+  `DESIGN.md`). Dependências novas: `gsap` e `@gsap/react`.
+- Deploy Production: `https://corrente-de-apoio-portal-oyxfwmgm9-achilles-projects-1c25cc7a.vercel.app`
+  — estado **Ready**, alias `www.daimesolidariedade.org`.
+- Antes do push: `tsc --noEmit`, `npm run lint` e `npm run build` aprovados; inspetor de design
+  da home com 0 falhas em 1440, 768 e 390px; painel conferido logado no Firebase Emulator
+  (`/admin`, `/curadoria`, `/admin/usuarios`, `/admin/moderacao`, celular e menu).
+- Smoke tests em produção:
+  - `/pt`, `/en`, `/login`, `/pt/integrar`, `/pt/doar`, `/doutrina/estrela.jpg` → `200`.
+  - `/admin`, `/admin/usuarios`, `/curadoria` sem sessão → `307` para `/login`.
+  - Navegador headless em `/pt`: animações do hero ativas, abas dos símbolos por clique e
+    teclado, `prefers-reduced-motion` com conteúdo visível, nenhum erro no console.
+- Mudança de comportamento: o login de `admin` agora leva a `/admin` (Visão geral), não mais a
+  `/admin/usuarios`.
+- Fotos dos símbolos: Wikimedia Commons (CC BY-SA 3.0/4.0), créditos no fim da home e em
+  `src/lib/content/doutrina.ts`.
+- Pendente: conferir a Visão geral com conta real e dados reais; revisão dos textos dos
+  símbolos pela equipe (Cruzeiro, Jagube e Rainha não têm significado oficial publicado).
+
 ## Deploy futuro
 
 ```bash
