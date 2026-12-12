@@ -1,10 +1,8 @@
 import type { Locale } from "@/lib/i18n/config";
 import Image from "next/image";
 import Link from "next/link";
-import { DoctrineSymbols } from "@/components/home/DoctrineSymbols";
 import { HomeMotion } from "@/components/home/HomeMotion";
 import { StarSeal } from "@/components/home/StarSeal";
-import { IMAGE_CREDITS, getDoctrineSymbols } from "@/lib/content/doutrina";
 import { getPublicPageCopy } from "@/lib/data/content";
 import { getPageCopyDefaults } from "@/lib/types/siteContent";
 
@@ -31,7 +29,6 @@ export default async function PortalPublicoPage({
     title: t[`path${index + 1}Title`],
     text: t[`path${index + 1}Text`],
   }));
-  const doctrine = getDoctrineSymbols(l);
   const titleWords = t.title.split(" ");
 
   return (
@@ -185,8 +182,6 @@ export default async function PortalPublicoPage({
           </div>
         </section>
 
-        <DoctrineSymbols title={doctrine.title} intro={doctrine.intro} symbols={doctrine.symbols} />
-
         {/* Fechamento */}
         <section data-section className="px-5 py-24 sm:px-8 lg:py-32">
           <div className="mx-auto grid max-w-[1280px] items-center gap-10 md:grid-cols-[auto_minmax(0,1fr)] md:gap-14">
@@ -212,18 +207,6 @@ export default async function PortalPublicoPage({
               </div>
             </div>
           </div>
-          <p className="mx-auto mt-20 max-w-[1280px] text-[13px] leading-6 text-[#4A5F53]">
-            {doctrine.credits}:{" "}
-            {IMAGE_CREDITS.map((credit, index) => (
-              <span key={credit.page}>
-                <a href={credit.page} className="underline-offset-2 hover:underline" rel="noopener noreferrer" target="_blank">
-                  {credit.title}
-                </a>{" "}
-                ({credit.creator}, {credit.licence})
-                {index < IMAGE_CREDITS.length - 1 ? " · " : "."}
-              </span>
-            ))}
-          </p>
         </section>
       </HomeMotion>
     </main>

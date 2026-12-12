@@ -31,9 +31,6 @@ Decisões visuais do portal. Leia antes de mexer em qualquer tela.
 ## Símbolos
 - O selo desenhado (`src/components/home/StarSeal.tsx`) é a estrela de seis pontas com a lua e
   a águia, em dourado sobre o verde escuro. É a marca do painel e aparece no hero e no fechamento.
-- Textos dos símbolos em `src/lib/content/doutrina.ts`, com as fontes anotadas. Significados só
-  com fonte (santodaime.org); onde não há fonte, o texto diz só o que o símbolo é.
-- Fotos de terceiros: Wikimedia Commons, crédito obrigatório no rodapé da home.
 
 ## Movimento
 - GSAP só via `src/lib/gsap.ts`. Animar só `transform` e `opacity` (exceção: traço do selo).
